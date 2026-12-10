@@ -1,0 +1,7 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Prevent accidentally committing exported personal travel photo backups
+*备份*.json
+*backup*.json
