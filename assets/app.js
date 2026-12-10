@@ -15,19 +15,56 @@
       pageTitle: '星辰旅图 · 3D 星空旅行点亮地球',
       appTitle: '星辰旅图',
       searchPlaceholder: '搜索国家飞往打卡（如 日本 / 法国）',
+      smartGpsBtn: '选照点亮',
       shareStudioBtn: '炫耀工坊',
       travelMovieBtn: '旅行电影',
       fateGlobeBtn: '下一站',
       myFootprints: '足迹',
       backup: '备份',
-      demoInviteText: '想先直观体验 3 档点亮、3D 发光航线和炫耀大片？',
-      demoLoadBtn: '✨ 载入示范旅程',
+      demoInviteText: '先体验 3 档点亮与炫耀大片？',
+      demoLoadBtn: '✨ 载入示范',
       demoLoadShort: '✨ 载入 7 城示范旅程',
       demoClearShort: '🧹 仅清除示范数据',
       exitZenBtn: '退出净屏截屏',
       fateCardEyebrow: '🎲 命运地球仪 · 你的下一站',
       fateAgainBtn: '🎲 再抽一次',
       fateEnterBtn: '✈️ 飞进去看看',
+      mLv0: '未点亮',
+      mLv1: '1城微亮',
+      mLv2: '2城较亮',
+      mLv3: '3城+最高亮',
+      dockPhoto: '选照点亮',
+      dockShare: '炫耀工坊',
+      dockFilm: '旅行电影',
+      dockFate: '下一站',
+      dockMore: '更多',
+      mToggleArcs: '3D 飞行航线',
+      mToggleSolar: '实时昼夜光影',
+      mToggleSpin: '地球自动自转',
+      mToggleZen: '净屏截屏模式',
+      mFootprints: '查看我的全球旅行足迹',
+      mBackupDemo: '备份记忆 / 示范旅程管理',
+      mIosInstall: '添加到 iPhone 桌面（变身原生 App）',
+      gpsModalTitle: '📸 照片拍摄位置智能识别',
+      gpsConfirmBtn: '一键全部点亮到地球',
+      iosGuideTitle: '安装「星辰旅图」到 iPhone 桌面',
+      iosGuideSub: '全屏无地址栏 · 永久不过期 · 飞行模式离线可用',
+      iosStep1: '在 iPhone Safari 浏览器打开本页面，点击屏幕底部中间的 分享按钮 ⎙',
+      iosStep2: '向上滑动菜单，点击「添加到主屏幕」，再点右上角「添加」即可！',
+      gotItBtn: '知道了',
+      smartSharePosterBtn: '一键分享 / 存相册',
+      shareReadyVideoBtn: '视频已就绪！点此存进相册 / 分享给好友',
+      longPressTip: '👇 长按下方高清海报即可「存储到照片」',
+      closeBtn: '关闭',
+      gpsParsingToast: (n) => `正在读取 ${n} 张照片的 GPS 经纬度与拍摄时间…`,
+      gpsFoundSub: (ok, total) => `已自动识别 ${ok} / ${total} 张照片的拍摄地点（可微调城市名后一键点亮）`,
+      gpsNoExifTag: '未含 GPS 位置（可手动选择国家）',
+      gpsMatchedTag: (c) => `精准匹配：${c}`,
+      gpsNewPinTag: '将精准新建此坐标打卡点',
+      gpsLitSuccess: (n) => `✨ 太爽了！已通过照片 GPS 自动点亮 ${n} 座城市！`,
+      gpsNeedOne: '请至少保留 1 张已选择国家的照片哦',
+      onLabel: '开',
+      offLabel: '关',
       legendTitle: '✨ 国家点亮亮度等级',
       legendLv0: '0 城 · 未探索',
       legendLv1: '1 城 · 微亮',
@@ -168,19 +205,56 @@
       pageTitle: 'Starlight Atlas · 3D Cosmic Travel Globe',
       appTitle: 'Starlight Atlas',
       searchPlaceholder: 'Search country to fly (e.g. Japan / France)',
+      smartGpsBtn: 'GPS Auto-Light',
       shareStudioBtn: 'Share Studio',
       travelMovieBtn: 'Travel Film',
       fateGlobeBtn: 'Fate Spin',
       myFootprints: 'Footprints',
       backup: 'Backup',
-      demoInviteText: 'Want to preview 3-tier glow, 3D flight arcs & posters right away?',
-      demoLoadBtn: '✨ Load Demo Trip',
+      demoInviteText: 'Preview 3-tier glow & Share Studio?',
+      demoLoadBtn: '✨ Load Demo',
       demoLoadShort: '✨ Load 7-City Demo Trip',
       demoClearShort: '🧹 Clear Demo Data Only',
       exitZenBtn: 'Exit Clean Mode',
       fateCardEyebrow: '🎲 Fate Globe · Your Next Destination',
       fateAgainBtn: '🎲 Spin Again',
       fateEnterBtn: '✈️ Explore Now',
+      mLv0: 'Unlit',
+      mLv1: '1·Faint',
+      mLv2: '2·Bright',
+      mLv3: '3+·Max',
+      dockPhoto: 'GPS Photo',
+      dockShare: 'Share',
+      dockFilm: 'Film',
+      dockFate: 'Fate',
+      dockMore: 'More',
+      mToggleArcs: '3D Flight Arcs',
+      mToggleSolar: 'Day/Night Shading',
+      mToggleSpin: 'Auto-Spin Globe',
+      mToggleZen: 'Clean Screenshot Mode',
+      mFootprints: 'View Global Footprints',
+      mBackupDemo: 'Backup & Demo Journey',
+      mIosInstall: 'Add to iPhone Home Screen',
+      gpsModalTitle: '📸 Smart Photo GPS Detection',
+      gpsConfirmBtn: 'Light Up All on Globe',
+      iosGuideTitle: 'Install Starlight Atlas on iPhone',
+      iosGuideSub: 'Fullscreen · Never Expires · Offline Ready',
+      iosStep1: 'Open this page in iPhone Safari and tap the Share icon ⎙ at the bottom.',
+      iosStep2: 'Scroll down, tap "Add to Home Screen", then tap "Add" in the top-right!',
+      gotItBtn: 'Got it',
+      smartSharePosterBtn: 'Share / Save to Photos',
+      shareReadyVideoBtn: 'Video Ready! Tap to Save / Share',
+      longPressTip: '👇 Long-press the HD poster below to Save to Photos',
+      closeBtn: 'Close',
+      gpsParsingToast: (n) => `Reading GPS & capture date from ${n} photo(s)…`,
+      gpsFoundSub: (ok, total) => `Detected GPS for ${ok} / ${total} photo(s) — review city names & light up!`,
+      gpsNoExifTag: 'No GPS in photo (choose country below)',
+      gpsMatchedTag: (c) => `Matched: ${c}`,
+      gpsNewPinTag: 'Will pin exact GPS coordinates',
+      gpsLitSuccess: (n) => `✨ Awesome! Lit up ${n} destination(s) straight from photo GPS!`,
+      gpsNeedOne: 'Please assign a country to at least 1 photo',
+      onLabel: 'ON',
+      offLabel: 'OFF',
       legendTitle: '✨ Country Glow Levels',
       legendLv0: '0 cities · Unexplored',
       legendLv1: '1 city · Faint',
@@ -383,6 +457,16 @@
     travelerName: savedProfile.name || '',
     signature: savedProfile.signature || '',
     isRecordingVideo: false,
+    lastRecordedVideo: null, // { blob, fileName }
+
+    // Smart GPS Batch Import draft
+    gpsDraftItems: [],
+
+    // Multi-touch pinch state
+    activePointers: new Map(),
+    pinchStartDist: 0,
+    pinchStartScale: 1,
+    wasPinching: false,
 
     // Country zoom state
     activeCountry: null,
@@ -717,7 +801,11 @@
     canvas.style.width = `${canvasW}px`;
     canvas.style.height = `${canvasH}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    baseRadius = Math.max(150, Math.min(Math.min(canvasW, canvasH) * 0.37, 365));
+    if (canvasW < 768) {
+      baseRadius = Math.max(132, Math.min(canvasW * 0.43, canvasH * 0.29));
+    } else {
+      baseRadius = Math.max(150, Math.min(Math.min(canvasW, canvasH) * 0.37, 365));
+    }
   }
 
   function renderGlobe(now) {
@@ -959,6 +1047,11 @@
       }
       renderGlobe(now);
     }
+    // Register offline Service Worker cleanly (HTTPS / localhost only, never error on file://)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
     requestAnimationFrame(animateLoop);
   }
 
@@ -1017,24 +1110,53 @@
   }
 
   function bindGlobeEvents() {
+    const getPinchDist = () => {
+      const pts = [...state.activePointers.values()];
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    };
+
     canvas.addEventListener('pointerdown', (e) => {
       if (state.view !== 'globe' || state.cinemaActive) return;
       state.flyAnim = null;
-      state.isDragging = true;
-      state.dragMoved = 0;
-      state.velocity = [0, 0];
-      state.dragStart = { x: e.clientX, y: e.clientY, rot: [...state.rotation] };
+      state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       canvas.setPointerCapture(e.pointerId);
       updateGlobeTooltip(null, 0, 0);
+
+      if (state.activePointers.size === 2) {
+        // Enter 2-finger pinch-to-zoom!
+        state.isDragging = false;
+        state.dragStart = null;
+        state.wasPinching = true;
+        state.pinchStartDist = getPinchDist() || 1;
+        state.pinchStartScale = state.scaleFactor;
+        state.velocity = [0, 0];
+      } else if (state.activePointers.size === 1) {
+        state.wasPinching = false;
+        state.isDragging = true;
+        state.dragMoved = 0;
+        state.velocity = [0, 0];
+        state.dragStart = { x: e.clientX, y: e.clientY, rot: [...state.rotation] };
+      }
     });
 
     canvas.addEventListener('pointermove', (e) => {
       if (state.view !== 'globe' || state.cinemaActive) return;
-      if (state.isDragging && state.dragStart) {
+      if (state.activePointers.has(e.pointerId)) {
+        state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (state.activePointers.size === 2) {
+        const curDist = getPinchDist();
+        if (state.pinchStartDist > 0 && curDist > 0) {
+          state.scaleFactor = Math.max(0.65, Math.min(2.6, state.pinchStartScale * (curDist / state.pinchStartDist)));
+        }
+        return;
+      }
+      if (state.isDragging && state.dragStart && state.activePointers.size === 1) {
         const dx = e.clientX - state.dragStart.x;
         const dy = e.clientY - state.dragStart.y;
         state.dragMoved = Math.max(state.dragMoved, Math.hypot(dx, dy));
-        const sens = 0.28 / Math.sqrt(state.scaleFactor);
+        const sens = (canvasW < 768 ? 0.36 : 0.28) / Math.sqrt(state.scaleFactor);
         const nextLng = state.dragStart.rot[0] + dx * sens;
         const nextLat = Math.max(-68, Math.min(68, state.dragStart.rot[1] - dy * sens));
         state.velocity = [(nextLng - state.rotation[0]) * 0.65, (nextLat - state.rotation[1]) * 0.65];
@@ -1042,25 +1164,35 @@
         state.rotation[1] = nextLat;
         return;
       }
-      const hit = pickCountryAt(e.clientX, e.clientY);
-      state.hoveredCountry = hit;
-      canvas.style.cursor = hit ? 'pointer' : 'grab';
-      updateGlobeTooltip(hit, e.clientX, e.clientY);
+      if (e.pointerType === 'mouse') {
+        const hit = pickCountryAt(e.clientX, e.clientY);
+        state.hoveredCountry = hit;
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
+        updateGlobeTooltip(hit, e.clientX, e.clientY);
+      }
     });
 
-    const endDrag = (e) => {
-      if (!state.isDragging) return;
+    const endPointer = (e) => {
+      const wasSingle = state.activePointers.size === 1 && !state.wasPinching;
       const moved = state.dragMoved;
-      state.isDragging = false;
-      state.dragStart = null;
-      if (moved < 6 && !state.zenMode) {
-        const hit = pickCountryAt(e.clientX, e.clientY);
-        if (hit) flyToCountry(hit, true);
+      state.activePointers.delete(e.pointerId);
+
+      if (state.activePointers.size < 2) {
+        state.pinchStartDist = 0;
+      }
+      if (state.activePointers.size === 0) {
+        state.isDragging = false;
+        state.dragStart = null;
+        if (wasSingle && moved < 8 && !state.zenMode) {
+          const hit = pickCountryAt(e.clientX, e.clientY);
+          if (hit) flyToCountry(hit, true);
+        }
+        state.wasPinching = false;
       }
     };
 
-    canvas.addEventListener('pointerup', endDrag);
-    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
     canvas.addEventListener('pointerleave', () => {
       if (!state.isDragging) { state.hoveredCountry = null; updateGlobeTooltip(null, 0, 0); }
     });
@@ -1125,7 +1257,224 @@
         : 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition';
       solarBtn.textContent = state.solarMode ? t('solarOn') : t('solarOff');
     }
+    // Sync mobile More Sheet toggle states
+    const mArcs = document.getElementById('m-arcs-state');
+    const mSolar = document.getElementById('m-solar-state');
+    const mSpin = document.getElementById('m-spin-state');
+    if (mArcs) mArcs.textContent = state.showFlightArcs ? t('onLabel') : t('offLabel');
+    if (mSolar) mSolar.textContent = state.solarMode ? t('onLabel') : t('offLabel');
+    if (mSpin) mSpin.textContent = state.autoSpin ? t('onLabel') : t('offLabel');
   }
+
+  // Mobile UI Helpers (Search Toggle, More Sheet, iPhone Add-to-Home Guide)
+  window.toggleMobileSearch = function () {
+    const box = document.getElementById('search-box-wrap');
+    const wasHidden = box.classList.contains('hidden');
+    box.classList.toggle('hidden', !wasHidden);
+    if (wasHidden) setTimeout(() => document.getElementById('country-search').focus(), 40);
+  };
+
+  window.openMobileMoreSheet = function () {
+    if (state.stats) {
+      document.getElementById('more-rank-title').textContent = `${state.stats.rank.icon} ${state.stats.rank.title}`;
+    }
+    const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    const guideBtn = document.getElementById('btn-ios-install-guide');
+    if (guideBtn) guideBtn.classList.toggle('hidden', isStandalone);
+    updateControlButtonsUI();
+    document.getElementById('mobile-more-sheet').classList.remove('hidden');
+  };
+  window.closeMobileMoreSheet = function () { document.getElementById('mobile-more-sheet').classList.add('hidden'); };
+  window.openIosInstallModal = function () { document.getElementById('ios-install-modal').classList.remove('hidden'); };
+  window.closeIosInstallModal = function () { document.getElementById('ios-install-modal').classList.add('hidden'); };
+
+  // ---------------------------------------------------------------------------
+  // SMART EXIF GPS AUTO-LIGHT (iPhone Photo Library -> Auto Locate & Light Up!)
+  // ---------------------------------------------------------------------------
+  window.triggerSmartGpsUpload = function () {
+    document.getElementById('smart-gps-input').click();
+  };
+
+  async function handleSmartGpsFiles(fileList) {
+    const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/')).slice(0, 15);
+    if (!files.length) return;
+    showToast(t('gpsParsingToast', files.length), 2400);
+
+    const items = [];
+    let gpsFoundCount = 0;
+    for (const file of files) {
+      const exif = window.ExifGPS ? await window.ExifGPS.parseFile(file) : { hasGps: false };
+      let imgPair = null;
+      try { imgPair = await window.compressImage(file); } catch (_) { continue; }
+
+      let match = null;
+      if (exif.hasGps) {
+        match = window.ExifGPS.matchGeoLocation(exif.lng, exif.lat, state.countries, state.customCitiesByCountry, d3);
+        if (match) gpsFoundCount++;
+      }
+
+      const country = match ? match.country : null;
+      const matchedCity = match ? match.matchedCity : null;
+      items.push({
+        id: uid('gps'),
+        include: true,
+        dataUrl: imgPair.dataUrl,
+        thumbUrl: imgPair.thumbUrl,
+        hasGps: Boolean(exif.hasGps && country),
+        lat: exif.lat,
+        lng: exif.lng,
+        travelDate: exif.travelDate || new Date().toISOString().slice(0, 7),
+        countryId: country ? country.id : '',
+        matchedCityId: matchedCity ? matchedCity.cityId : null,
+        cityName: matchedCity
+          ? cityLabel(matchedCity)
+          : country
+          ? `${countryLabel(country)} · ${Math.abs(exif.lat).toFixed(1)}°${exif.lat >= 0 ? 'N' : 'S'}`
+          : '',
+        isCustomPin: Boolean(exif.hasGps && country && !matchedCity),
+        matchedLabel: matchedCity ? cityLabel(matchedCity) : '',
+      });
+    }
+
+    if (!items.length) return;
+    state.gpsDraftItems = items;
+    document.getElementById('gps-modal-sub').textContent = t('gpsFoundSub', gpsFoundCount, items.length);
+    renderGpsImportList();
+    document.getElementById('gps-import-modal').classList.remove('hidden');
+  }
+
+  function renderGpsImportList() {
+    const listEl = document.getElementById('gps-import-list');
+    const countryOpts = state.countries
+      .map((c) => `<option value="${escHtml(c.id)}">${escHtml(countryLabel(c))}</option>`)
+      .join('');
+
+    listEl.innerHTML = state.gpsDraftItems.map((it, idx) => {
+      const c = it.countryId ? state.countryById.get(it.countryId) : null;
+      const statusHtml = it.hasGps
+        ? (it.matchedCityId
+            ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/40">${escHtml(t('gpsMatchedTag', it.matchedLabel))}</span>`
+            : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/40">${escHtml(t('gpsNewPinTag'))}</span>`)
+        : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-700/80 text-slate-300">${escHtml(t('gpsNoExifTag'))}</span>`;
+
+      return `
+        <div class="rounded-2xl bg-slate-900/75 border border-slate-700/70 p-3 flex gap-3 items-start">
+          <img src="${it.thumbUrl}" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-amber-300/30" />
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              ${statusHtml}
+              <button onclick="removeGpsDraftItem(${idx})" class="text-xs text-slate-400 hover:text-rose-300 px-1">✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              <select onchange="updateGpsDraftField(${idx}, 'countryId', this.value)" class="rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:border-amber-400 focus:outline-none">
+                <option value="">${state.lang === 'en' ? 'Choose country…' : '选择国家…'}</option>
+                ${countryOpts.replace(`value="${escHtml(it.countryId)}"`, `value="${escHtml(it.countryId)}" selected`)}
+              </select>
+              <input type="text" value="${escHtml(it.cityName)}" oninput="updateGpsDraftField(${idx}, 'cityName', this.value)" placeholder="${state.lang === 'en' ? 'City name' : '城市名称（可修改）'}" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100 focus:border-amber-400 focus:outline-none" />
+              <input type="month" value="${escHtml(it.travelDate)}" onchange="updateGpsDraftField(${idx}, 'travelDate', this.value)" class="rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:border-amber-400 focus:outline-none" />
+            </div>
+            ${c && it.hasGps ? `<div class="text-[11px] font-mono text-slate-400">📍 ${escHtml(countryLabel(c))} · ${window.ShareStudio.formatCoord(it.lat, it.lng)}</div>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  window.updateGpsDraftField = function (idx, field, val) {
+    const it = state.gpsDraftItems[idx];
+    if (!it) return;
+    it[field] = val;
+    if (field === 'countryId' && val) {
+      const c = state.countryById.get(val);
+      if (c && !it.cityName) {
+        const presets = window.getPresetCities(c.id, c.mainlandFeature, d3);
+        if (presets.length) {
+          it.matchedCityId = presets[0].cityId;
+          it.cityName = cityLabel(presets[0]);
+          it.lng = presets[0].lng;
+          it.lat = presets[0].lat;
+          renderGpsImportList();
+        }
+      }
+    }
+    if (field === 'cityName' && it.matchedLabel && val.trim() !== it.matchedLabel) {
+      it.matchedCityId = null; // User typed a custom city name at this GPS coordinate!
+      it.isCustomPin = true;
+    }
+  };
+
+  window.removeGpsDraftItem = function (idx) {
+    state.gpsDraftItems.splice(idx, 1);
+    if (!state.gpsDraftItems.length) closeGpsImportModal();
+    else renderGpsImportList();
+  };
+
+  window.closeGpsImportModal = function () {
+    document.getElementById('gps-import-modal').classList.add('hidden');
+    state.gpsDraftItems = [];
+  };
+
+  window.confirmGpsAutoLight = async function () {
+    const valid = state.gpsDraftItems.filter((it) => it.countryId && it.cityName.trim());
+    if (!valid.length) { showToast(t('gpsNeedOne')); return; }
+
+    let litNewCount = 0;
+    let lastCoord = null;
+    for (const it of valid) {
+      const country = state.countryById.get(it.countryId);
+      if (!country) continue;
+      const presets = window.getPresetCities(country.id, country.mainlandFeature, d3);
+      let targetCity = it.matchedCityId ? presets.find((p) => p.cityId === it.matchedCityId) : null;
+      if (!targetCity) {
+        targetCity = presets.find((p) => p.name === it.cityName.trim() || (p.en && p.en.toLowerCase() === it.cityName.trim().toLowerCase()));
+      }
+
+      let cityId, cityName, cityNameEn, lng, lat, isCustom;
+      if (targetCity) {
+        cityId = targetCity.cityId;
+        cityName = targetCity.name;
+        cityNameEn = targetCity.en || '';
+        lng = targetCity.lng;
+        lat = targetCity.lat;
+        isCustom = false;
+      } else {
+        cityId = uid('custom');
+        cityName = it.cityName.trim();
+        cityNameEn = '';
+        lng = Number.isFinite(it.lng) ? it.lng : country.center[0];
+        lat = Number.isFinite(it.lat) ? it.lat : country.center[1];
+        isCustom = true;
+        const customObj = { cityKey: makeCityKey(country.id, cityId), countryId: country.id, cityId, name: cityName, en: '', lng, lat, isCustom: true };
+        await store.saveCustomCity(customObj);
+      }
+
+      const cityKey = makeCityKey(country.id, cityId);
+      const photoId = uid('photo');
+      await store.saveBlob(photoId, { kind: 'photo', dataUrl: it.dataUrl, thumbUrl: it.thumbUrl });
+
+      const existing = state.memories.get(cityKey);
+      const photos = existing ? [...(existing.photos || []), { id: photoId, caption: '' }] : [{ id: photoId, caption: '' }];
+      const mem = {
+        cityKey, countryId: country.id, cityId, cityName, cityNameEn, lng, lat, isCustom, isDemo: false,
+        visited: true,
+        travelDate: (existing && existing.travelDate) || it.travelDate || new Date().toISOString().slice(0, 7),
+        moodNote: (existing && existing.moodNote) || '',
+        song: (existing && existing.song) || { type: 'preset', presetId: window.MOOD_PRESETS[litNewCount % window.MOOD_PRESETS.length].id, title: '', artist: '' },
+        photos,
+        updatedAt: Date.now(),
+      };
+      await store.saveMemory(mem);
+      litNewCount++;
+      lastCoord = [lng, lat];
+    }
+
+    closeGpsImportModal();
+    await reloadStoreCache();
+    spawnStardustBurst(canvasW / 2, canvasH / 2, true);
+    if (lastCoord && state.view === 'globe') {
+      flyToCoords(lastCoord[0], lastCoord[1], 1.18, 850, null);
+    }
+    showToast(t('gpsLitSuccess', litNewCount), 4200);
+  };
 
   window.toggleAutoSpin = function () { state.autoSpin = !state.autoSpin; updateControlButtonsUI(); };
   window.toggleFlightArcs = function () { state.showFlightArcs = !state.showFlightArcs; updateControlButtonsUI(); };
@@ -1278,6 +1627,9 @@
   // ---------------------------------------------------------------------------
   window.openShareStudio = function (initialTemplate = 'orbit', targetCityKey = null) {
     state.shareTemplate = initialTemplate;
+    state.lastRecordedVideo = null;
+    const readyBtn = document.getElementById('btn-share-ready-video');
+    if (readyBtn) readyBtn.classList.add('hidden');
     document.getElementById('share-name-input').value = state.travelerName;
     document.getElementById('share-sig-input').value = state.signature;
 
@@ -1361,26 +1713,61 @@
 
   window.downloadPosterPng = function () {
     const posterCanvas = document.getElementById('share-preview-canvas');
+    const dataUrl = posterCanvas.toDataURL('image/png');
+    // On iOS Safari standalone PWA, opening long-press preview ensures reliable Save-to-Photos!
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIos) {
+      document.getElementById('poster-save-img').src = dataUrl;
+      document.getElementById('poster-save-modal').classList.remove('hidden');
+      return;
+    }
     const a = document.createElement('a');
-    a.href = posterCanvas.toDataURL('image/png');
+    a.href = dataUrl;
     a.download = `星辰旅图_${state.shareTemplate}_${new Date().toISOString().slice(0, 10)}.png`;
     a.click();
     showToast(t('toastPosterSaved'));
   };
 
-  window.copyPosterToClipboard = async function () {
+  window.closePosterSaveModal = function () {
+    document.getElementById('poster-save-modal').classList.add('hidden');
+  };
+
+  // Smart Share: iPhone Native Share Sheet first -> Desktop Clipboard -> Long-Press/Download fallback
+  window.smartSharePoster = async function () {
     const posterCanvas = document.getElementById('share-preview-canvas');
+    const fileName = `starlight-atlas-${state.shareTemplate}-${new Date().toISOString().slice(0, 10)}.png`;
+    const blob = await new Promise((res) => posterCanvas.toBlob(res, 'image/png'));
+    if (!blob) return;
+
+    // 1. Try iOS/Android Native Share Sheet (Save to Photos / WeChat / Xiaohongshu in 1 tap!)
+    const nativeStatus = await window.ShareStudio.shareFileNative(blob, fileName, t('appTitle'));
+    if (nativeStatus === 'shared' || nativeStatus === 'cancelled') return;
+
+    // 2. Desktop clipboard copy
     try {
-      const blob = await new Promise((res) => posterCanvas.toBlob(res, 'image/png'));
-      if (navigator.clipboard && window.ClipboardItem && blob) {
+      if (navigator.clipboard && window.ClipboardItem) {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
         showToast(t('toastCopiedPoster'), 3800);
         return;
       }
-      throw new Error('clipboard unsupported');
-    } catch (_) {
-      downloadPosterPng();
-      showToast(t('toastCopyFallback'), 3600);
+    } catch (_) {}
+
+    // 3. Fallback: iOS long-press sheet or desktop download
+    downloadPosterPng();
+  };
+
+  window.shareLastRecordedVideo = async function () {
+    if (!state.lastRecordedVideo) return;
+    const { blob, fileName } = state.lastRecordedVideo;
+    const status = await window.ShareStudio.shareFileNative(blob, fileName, t('appTitle'));
+    if (status === 'unsupported') {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      showToast(t('toastVideoDone'), 4000);
     }
   };
 
@@ -1391,11 +1778,14 @@
       return;
     }
     state.isRecordingVideo = true;
+    state.lastRecordedVideo = null;
     const btn = document.getElementById('btn-record-video');
+    const readyBtn = document.getElementById('btn-share-ready-video');
     const wrap = document.getElementById('video-progress-wrap');
     const bar = document.getElementById('video-progress-bar');
     const pctEl = document.getElementById('video-progress-pct');
 
+    if (readyBtn) readyBtn.classList.add('hidden');
     btn.disabled = true;
     btn.classList.add('opacity-50', 'cursor-not-allowed');
     wrap.classList.remove('hidden');
@@ -1419,12 +1809,19 @@
           pctEl.textContent = `${p}%`;
         },
       });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `星辰旅图_炫耀大片_${new Date().toISOString().slice(0, 10)}.${ext}`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      const fileName = `starlight-atlas-film-${new Date().toISOString().slice(0, 10)}.${ext}`;
+      state.lastRecordedVideo = { blob, fileName };
+      if (readyBtn) readyBtn.classList.remove('hidden');
+
+      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!isIos) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+      }
       spawnStardustBurst(window.innerWidth / 2, window.innerHeight / 2, true);
       showToast(t('toastVideoDone'), 4500);
     } catch (err) {
@@ -1899,11 +2296,23 @@
     const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
     if (!files.length) return;
     showToast(t('toastLoadingPhotos', files.length), 1800);
+    let detectedMonth = '';
     for (const file of files) {
       try {
+        if (!detectedMonth && window.ExifGPS) {
+          const ex = await window.ExifGPS.parseFile(file);
+          if (ex && ex.travelDate) detectedMonth = ex.travelDate;
+        }
         const { dataUrl, thumbUrl } = await window.compressImage(file);
         state.draftPhotos.push({ id: uid('photo'), caption: '', thumbUrl, dataUrl, isNew: true });
       } catch (_) { showToast(t('toastPhotoFail', file.name)); }
+    }
+    if (detectedMonth) {
+      const dateInput = document.getElementById('cm-date');
+      const curDefault = new Date().toISOString().slice(0, 7);
+      if (dateInput && (!dateInput.value || dateInput.value === curDefault)) {
+        dateInput.value = detectedMonth;
+      }
     }
     renderDraftPhotos();
   }
@@ -2189,6 +2598,11 @@
   // 16. EVENT WIRING & BOOTSTRAP
   // ---------------------------------------------------------------------------
   function bindGlobalInputs() {
+    document.getElementById('smart-gps-input').addEventListener('change', (e) => {
+      handleSmartGpsFiles(e.target.files);
+      e.target.value = '';
+    });
+
     document.getElementById('photo-upload-input').addEventListener('change', (e) => { handlePhotoFiles(e.target.files); e.target.value = ''; });
     const dz = document.getElementById('photo-dropzone');
     dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-amber-400'); });
@@ -2294,6 +2708,11 @@
     initSearch();
     initPlayerUI();
     applyLanguageUI();
+
+    // Register offline Service Worker cleanly (HTTPS / localhost only, never error on file://)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
 
     requestAnimationFrame(animateLoop);
   }

@@ -1,0 +1,30 @@
+{
+  "name": "星辰旅图 · Starlight Atlas",
+  "short_name": "星辰旅图",
+  "description": "3D 星空旅行点亮地球、照片储存、心情配乐与一键社交炫耀工坊",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#040714",
+  "theme_color": "#040714",
+  "icons": [
+    {
+      "src": "./assets/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

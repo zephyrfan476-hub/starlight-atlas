@@ -841,9 +841,11 @@
     vidCanvas.height = H;
     const vctx = vidCanvas.getContext('2d');
 
-    // Pick best supported mimeType
+    // Pick best supported mimeType (prefer MP4 first so iPhone Photos & WeChat play natively!)
     const mimeCandidates = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
       'video/mp4;codecs=avc1,mp4a.40.2',
+      'video/mp4',
       'video/webm;codecs=vp9,opus',
       'video/webm;codecs=vp8,opus',
       'video/webm',
@@ -1089,10 +1091,24 @@
     return { blob, ext };
   }
 
+  async function shareFileNative(blob, fileName, title) {
+    try {
+      if (!navigator.share || typeof File === 'undefined') return 'unsupported';
+      const file = new File([blob], fileName, { type: blob.type || 'application/octet-stream' });
+      if (navigator.canShare && !navigator.canShare({ files: [file] })) return 'unsupported';
+      await navigator.share({ files: [file], title: title || 'Starlight Atlas' });
+      return 'shared';
+    } catch (err) {
+      if (err && err.name === 'AbortError') return 'cancelled';
+      return 'unsupported';
+    }
+  }
+
   global.ShareStudio = {
     drawGlobeSnapshot,
     renderPosterCanvas,
     recordTravelMovieVideo,
+    shareFileNative,
     formatCoord,
   };
 })(window);
