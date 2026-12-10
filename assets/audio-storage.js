@@ -161,13 +161,17 @@
     constructor() {
       this.ctx = null;
       this.masterGain = null;
+      this.analyser = null;
+      this.freqData = null;
+      this.mediaDest = null;
+      this.audioElSource = null;
       this.timer = null;
       this.ambientNodes = null;
       this.audioEl = null;
       this.objectUrl = null;
       this.isPlaying = false;
       this.volume = 0.55;
-      this.currentTrack = null; // { type, presetId, title, artist, cityName, countryName, emoji, audioBlob }
+      this.currentTrack = null;
       this.step = 0;
       this.listeners = new Set();
     }
@@ -193,12 +197,50 @@
         this.ctx = new AudioCtx();
         this.masterGain = this.ctx.createGain();
         this.masterGain.gain.value = this.volume * 0.42;
-        this.masterGain.connect(this.ctx.destination);
+
+        this.analyser = this.ctx.createAnalyser();
+        this.analyser.fftSize = 64;
+        this.analyser.smoothingTimeConstant = 0.8;
+        this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+
+        this.masterGain.connect(this.analyser);
+        this.analyser.connect(this.ctx.destination);
+
+        if (typeof this.ctx.createMediaStreamDestination === 'function') {
+          this.mediaDest = this.ctx.createMediaStreamDestination();
+          this.masterGain.connect(this.mediaDest);
+        }
       }
       if (this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
       }
       return this.ctx;
+    }
+
+    getAudioStream() {
+      this.ensureContext();
+      return this.mediaDest ? this.mediaDest.stream : null;
+    }
+
+    getSpectrumBars(count = 8) {
+      if (!this.isPlaying) return Array(count).fill(0.12);
+      if (this.analyser && this.freqData) {
+        this.analyser.getByteFrequencyData(this.freqData);
+        const bars = [];
+        const step = Math.max(1, Math.floor(this.freqData.length / count));
+        let sum = 0;
+        for (let i = 0; i < count; i++) {
+          const v = (this.freqData[i * step] || 0) / 255;
+          sum += v;
+          bars.push(Math.max(0.14, Math.min(1, v * 1.45)));
+        }
+        if (sum > 0.05) return bars;
+      }
+      // Graceful animated fallback when playing an HTMLAudioElement
+      const now = performance.now() * 0.006;
+      return Array.from({ length: count }, (_, i) =>
+        0.25 + 0.55 * Math.abs(Math.sin(now + i * 0.72) * Math.cos(now * 0.43 + i * 0.35))
+      );
     }
 
     setVolume(val) {
@@ -321,6 +363,15 @@
           audio.src = this.objectUrl;
         }
         this.audioEl = audio;
+        try {
+          const ctx = this.ensureContext();
+          if (ctx && typeof ctx.createMediaElementSource === 'function') {
+            const srcNode = ctx.createMediaElementSource(audio);
+            srcNode.connect(this.analyser);
+            if (this.mediaDest) srcNode.connect(this.mediaDest);
+            this.audioElSource = srcNode;
+          }
+        } catch (_) {}
         try {
           await audio.play();
         } catch (err) {

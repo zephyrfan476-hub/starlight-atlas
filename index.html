@@ -6,17 +6,11 @@
   <title>星辰旅图 · 世界旅行点亮地球</title>
   <script src="./assets/tailwindcss.min.js"></script>
   <style>
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #050816;
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: #040714;
       color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -24,42 +18,38 @@
     }
     .cosmic-bg {
       background:
-        radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.11), transparent 42%),
-        radial-gradient(circle at 80% 78%, rgba(245, 158, 11, 0.10), transparent 45%),
-        radial-gradient(circle at 50% 50%, #0b132b 0%, #050816 74%);
+        radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.14), transparent 44%),
+        radial-gradient(circle at 82% 80%, rgba(251, 191, 36, 0.12), transparent 46%),
+        radial-gradient(circle at 52% 48%, #0b1430 0%, #040714 76%);
     }
     .glass {
-      background: rgba(13, 20, 40, 0.76);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(11, 18, 38, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.19);
     }
     .glass-strong {
-      background: rgba(10, 16, 34, 0.92);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(9, 14, 30, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(148, 163, 184, 0.24);
     }
     .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
     .scroll-thin::-webkit-scrollbar-track { background: transparent; }
     .scroll-thin::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.25);
+      background: rgba(148, 163, 184, 0.28);
       border-radius: 999px;
     }
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    .vinyl-spin {
-      animation: spinSlow 7s linear infinite;
-    }
-    .vinyl-paused {
-      animation-play-state: paused;
-    }
+    .vinyl-spin { animation: spinSlow 7s linear infinite; }
+    .vinyl-paused { animation-play-state: paused; }
     @keyframes cityPulse {
-      0% { transform: scale(1); opacity: 0.85; }
-      70% { transform: scale(2.5); opacity: 0; }
-      100% { transform: scale(2.5); opacity: 0; }
+      0% { transform: scale(1); opacity: 0.88; }
+      70% { transform: scale(2.6); opacity: 0; }
+      100% { transform: scale(2.6); opacity: 0; }
     }
     .city-pulse-ring {
       transform-box: fill-box;
@@ -67,73 +57,82 @@
       animation: cityPulse 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
     }
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .animate-in {
-      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .animate-in { animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .view-layer {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .view-hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(1.04);
+    .view-hidden { opacity: 0; pointer-events: none; transform: scale(1.04); }
+    .country-view-hidden { opacity: 0; pointer-events: none; transform: scale(0.95); }
+    .zen-fade { transition: opacity 0.32s ease, transform 0.32s ease; }
+    body.zen-mode .zen-hide { opacity: 0 !important; pointer-events: none !important; transform: translateY(-6px); }
+    input, textarea { user-select: text; }
+    .city-pin-group { cursor: pointer; }
+    .city-pin-group:hover .city-label { fill: #fef08a; font-weight: 700; }
+    .letterbox-bar {
+      position: fixed; left: 0; right: 0; height: 54px;
+      background: linear-gradient(to bottom, #02040a, rgba(2, 4, 10, 0.92));
+      z-index: 35; pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .country-view-hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.95);
-    }
-    input, textarea {
-      user-select: text;
-    }
-    .city-pin-group {
-      cursor: pointer;
-    }
-    .city-pin-group:hover .city-label {
-      fill: #fef08a;
-      font-weight: 700;
-    }
+    .letterbox-top { top: 0; transform: translateY(-100%); }
+    .letterbox-bottom { bottom: 0; transform: translateY(100%); background: linear-gradient(to top, #02040a, rgba(2, 4, 10, 0.92)); }
+    body.cinema-active .letterbox-top,
+    body.cinema-active .letterbox-bottom { transform: translateY(0); }
+    body.cinema-active .cinema-hide { opacity: 0 !important; pointer-events: none !important; }
   </style>
 </head>
 <body class="cosmic-bg">
 
+  <!-- Stardust Celebration Particle Overlay -->
+  <canvas id="fx-canvas" class="fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
+
+  <!-- Cinema Letterbox Bars -->
+  <div class="letterbox-bar letterbox-top"></div>
+  <div class="letterbox-bar letterbox-bottom"></div>
+
   <!-- ======================================================================= -->
-  <!-- VIEW 1: 3D INTERACTIVE DRAGGABLE EARTH GLOBE                            -->
+  <!-- VIEW 1: 3D CINEMATIC COSMIC EARTH GLOBE                                 -->
   <!-- ======================================================================= -->
   <div id="globe-view" class="view-layer">
     <canvas id="globe-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
 
-    <!-- Hover Country Tooltip -->
-    <div id="globe-tooltip" class="hidden fixed z-30 pointer-events-none glass-strong rounded-xl px-3.5 py-2.5 shadow-2xl min-w-[168px]">
-      <div class="flex items-center justify-between gap-3">
-        <span id="tt-name" class="text-sm font-bold text-slate-100"></span>
-        <span id="tt-badge" class="text-xs px-2 py-0.5 rounded-full font-semibold"></span>
+    <!-- Hover Country Tooltip WITH Floating Polaroid Photo Preview! -->
+    <div id="globe-tooltip" class="hidden fixed z-30 pointer-events-none glass-strong rounded-2xl p-3 shadow-2xl w-[228px] space-y-2 border-amber-400/30">
+      <div id="tt-photo-wrap" class="hidden relative rounded-xl overflow-hidden aspect-[16/10] bg-slate-900 border border-amber-300/35">
+        <img id="tt-photo" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 py-1 text-[11px] text-amber-100 truncate" id="tt-photo-label"></div>
       </div>
-      <div id="tt-sub" class="text-xs text-slate-400 mt-1"></div>
+      <div class="flex items-center justify-between gap-2">
+        <span id="tt-name" class="text-sm font-bold text-slate-100 truncate"></span>
+        <span id="tt-badge" class="text-xs px-2 py-0.5 rounded-full font-semibold shrink-0"></span>
+      </div>
+      <div id="tt-sub" class="text-xs text-slate-400 leading-snug"></div>
     </div>
 
     <!-- Top Navigation Overlay -->
-    <header class="fixed top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-      <!-- Brand + Stats -->
-      <div class="glass rounded-2xl px-4 py-2.5 flex items-center gap-3.5 pointer-events-auto shadow-xl">
-        <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center text-lg shrink-0">
+    <header class="fixed top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2.5 pointer-events-none zen-fade zen-hide cinema-hide">
+      <!-- Brand + Rank + Mileage Stats -->
+      <div class="glass rounded-2xl px-3.5 py-2 flex items-center gap-3 pointer-events-auto shadow-xl">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400/25 to-sky-400/20 border border-amber-300/40 flex items-center justify-center text-lg shrink-0">
           🌍
         </div>
-        <div>
-          <h1 data-i18n="appTitle" class="text-sm sm:text-base font-bold tracking-wide text-slate-100 leading-tight">星辰旅图 · 旅行点亮地球</h1>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 data-i18n="appTitle" class="text-sm sm:text-base font-bold tracking-wide text-slate-100 leading-tight">星辰旅图</h1>
+            <span id="rank-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 font-semibold whitespace-nowrap">✨ 星尘启程者</span>
+          </div>
           <div id="global-stats" class="text-xs text-slate-300/85 mt-0.5 tabular-nums">
-            已点亮 0 国 · 0 城 · 0 张照片
+            已点亮 0 国 · 0 城 · 0 km
           </div>
         </div>
       </div>
 
       <!-- Country Search -->
-      <div class="relative pointer-events-auto w-full sm:w-64 order-3 sm:order-2">
+      <div class="relative pointer-events-auto w-full sm:w-56 lg:w-64 order-3 xl:order-2">
         <div class="glass rounded-xl flex items-center px-3 py-2 gap-2 focus-within:border-amber-400/60 transition">
           <span class="text-slate-400 text-xs">🔍</span>
           <input
@@ -149,26 +148,74 @@
         <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-1.5 glass-strong rounded-xl overflow-hidden shadow-2xl max-h-64 overflow-y-auto scroll-thin"></div>
       </div>
 
-      <!-- Right Action Buttons -->
-      <div class="flex items-center gap-2 pointer-events-auto order-2 sm:order-3">
+      <!-- Right Showcase & Utility Buttons -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 pointer-events-auto order-2 xl:order-3">
+        <!-- Hero Flex CTA: Share Studio -->
+        <button onclick="openShareStudio()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:brightness-105 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/30 transition flex items-center gap-1.5">
+          <span>✨</span>
+          <span data-i18n="shareStudioBtn">炫耀工坊</span>
+        </button>
+
+        <!-- Travel Movie Cruise -->
+        <button onclick="startCinematicCruise()" class="glass hover:border-amber-400/60 rounded-xl px-3 py-2 text-xs font-semibold text-amber-200 transition flex items-center gap-1.5">
+          <span>🎬</span>
+          <span data-i18n="travelMovieBtn" class="hidden sm:inline">旅行电影</span>
+        </button>
+
+        <!-- Fate Globe Roulette -->
+        <button onclick="spinFateGlobe()" class="glass hover:border-sky-400/60 rounded-xl px-3 py-2 text-xs font-semibold text-sky-200 transition flex items-center gap-1.5" title="随机抽下一站">
+          <span>🎲</span>
+          <span data-i18n="fateGlobeBtn" class="hidden md:inline">下一站</span>
+        </button>
+
         <!-- Language Switcher -->
         <div class="glass rounded-xl p-0.5 inline-flex items-center text-xs" role="group" aria-label="Language">
-          <button id="lang-btn-zh" onclick="setLanguage('zh')" class="px-2.5 py-1.5 rounded-lg font-semibold transition">中文</button>
-          <button id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg font-medium transition">EN</button>
+          <button id="lang-btn-zh" onclick="setLanguage('zh')" class="px-2 py-1.5 rounded-lg font-semibold transition">中文</button>
+          <button id="lang-btn-en" onclick="setLanguage('en')" class="px-2 py-1.5 rounded-lg font-medium transition">EN</button>
         </div>
-        <button onclick="openMemoriesDrawer()" class="glass hover:border-amber-400/50 rounded-xl px-3 py-2 text-xs font-medium text-slate-100 transition flex items-center gap-1.5">
+
+        <button onclick="openMemoriesDrawer()" class="glass hover:border-amber-400/50 rounded-xl px-2.5 py-2 text-xs font-medium text-slate-100 transition flex items-center gap-1.5">
           <span>📸</span>
-          <span data-i18n="myFootprints" class="hidden md:inline">我的足迹</span>
+          <span data-i18n="myFootprints" class="hidden lg:inline">足迹</span>
         </button>
-        <button onclick="openBackupModal()" class="glass hover:border-amber-400/50 rounded-xl px-3 py-2 text-xs font-medium text-slate-100 transition flex items-center gap-1.5">
+        <button onclick="openBackupModal()" class="glass hover:border-amber-400/50 rounded-xl px-2.5 py-2 text-xs font-medium text-slate-100 transition flex items-center gap-1.5">
           <span>💾</span>
-          <span data-i18n="backup" class="hidden md:inline">备份</span>
+          <span data-i18n="backup" class="hidden lg:inline">备份</span>
         </button>
       </div>
     </header>
 
+    <!-- Subtle Empty-State Demo Invite Pill (Only shown when 0 cities lit) -->
+    <div id="demo-invite-pill" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-20 glass-strong border-amber-400/40 rounded-full px-4 py-2 flex items-center gap-3 shadow-2xl zen-fade zen-hide cinema-hide whitespace-nowrap">
+      <span data-i18n="demoInviteText" class="text-xs text-slate-200">想先直观体验 3 档点亮、发光航线和炫耀大片？</span>
+      <button onclick="loadDemoJourney()" data-i18n="demoLoadBtn" class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">
+        ✨ 载入示范旅程
+      </button>
+    </div>
+
+    <!-- Zen Mode Exit Pill -->
+    <button id="btn-exit-zen" onclick="toggleZenMode(false)" class="hidden fixed top-4 right-4 z-30 glass-strong border-amber-400/40 rounded-full px-3.5 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/20 transition">
+      ✕ <span data-i18n="exitZenBtn">退出净屏截屏</span>
+    </button>
+
+    <!-- Fate Globe Destination Inspiration Card -->
+    <div id="fate-card" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-30 glass-strong border-sky-400/50 rounded-2xl p-4 w-[320px] sm:w-[360px] shadow-2xl animate-in space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div data-i18n="fateCardEyebrow" class="text-[11px] font-bold tracking-wider text-sky-300 uppercase">🎲 命运地球仪 · 你的下一站</div>
+          <h3 id="fate-country-name" class="text-lg font-extrabold text-white mt-0.5"></h3>
+          <div id="fate-coord" class="text-xs font-mono text-slate-400"></div>
+        </div>
+        <button onclick="closeFateCard()" class="w-7 h-7 rounded-lg hover:bg-slate-700/70 text-slate-400 text-xs">✕</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="spinFateGlobe()" data-i18n="fateAgainBtn" class="flex-1 py-2 rounded-xl border border-slate-600/80 text-xs font-semibold text-slate-200 hover:border-sky-400/70 transition">🎲 再抽一次</button>
+        <button id="fate-enter-btn" onclick="enterFateCountry()" data-i18n="fateEnterBtn" class="flex-1 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">✈️ 飞进去看看</button>
+      </div>
+    </div>
+
     <!-- Bottom-Left: 3-Level Brightness Legend + Guide -->
-    <div class="fixed bottom-4 left-4 z-20 glass rounded-2xl p-3.5 max-w-[290px] space-y-2.5 shadow-xl">
+    <div class="fixed bottom-4 left-4 z-20 glass rounded-2xl p-3.5 max-w-[292px] space-y-2.5 shadow-xl zen-fade zen-hide cinema-hide">
       <div class="text-xs font-semibold text-slate-200 flex items-center justify-between">
         <span data-i18n="legendTitle">✨ 国家点亮亮度等级</span>
       </div>
@@ -195,15 +242,60 @@
       </div>
     </div>
 
-    <!-- Bottom-Right: Globe Controls -->
-    <div class="fixed bottom-4 right-4 z-20 flex flex-col items-end gap-2">
-      <div class="glass rounded-xl p-1 flex items-center gap-1 shadow-xl">
-        <button id="btn-autospin" onclick="toggleAutoSpin()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-amber-300 bg-amber-400/15 transition">
-          ⟳ 自动自转
+    <!-- Bottom-Right: Cosmic Globe Controls -->
+    <div class="fixed bottom-4 right-4 z-20 flex flex-col items-end gap-2 zen-fade zen-hide cinema-hide">
+      <div class="glass rounded-xl p-1 flex flex-wrap items-center gap-1 shadow-xl">
+        <button id="btn-arcs" onclick="toggleFlightArcs()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-amber-300 bg-amber-400/15 transition">
+          ✈️ 航线
         </button>
-        <button onclick="zoomGlobe(1.22)" class="w-8 h-8 rounded-lg hover:bg-slate-700/60 text-sm font-bold text-slate-200 transition">＋</button>
-        <button onclick="zoomGlobe(0.82)" class="w-8 h-8 rounded-lg hover:bg-slate-700/60 text-sm font-bold text-slate-200 transition">－</button>
-        <button onclick="resetGlobeView()" data-i18n="resetView" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-700/60 text-xs text-slate-300 transition">重置</button>
+        <button id="btn-solar" onclick="toggleSolarMode()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-sky-300 bg-sky-400/15 transition">
+          ☀️ 昼夜
+        </button>
+        <button onclick="toggleZenMode(true)" data-i18n="zenBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-700/60 transition" title="隐藏按钮方便截屏">
+          🎭 净屏
+        </button>
+        <button id="btn-autospin" onclick="toggleAutoSpin()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-amber-300 bg-amber-400/15 transition">
+          ⟳ 自转
+        </button>
+        <button onclick="zoomGlobe(1.22)" class="w-7 h-7 rounded-lg hover:bg-slate-700/60 text-sm font-bold text-slate-200 transition">＋</button>
+        <button onclick="zoomGlobe(0.82)" class="w-7 h-7 rounded-lg hover:bg-slate-700/60 text-sm font-bold text-slate-200 transition">－</button>
+        <button onclick="resetGlobeView()" data-i18n="resetView" class="px-2 py-1.5 rounded-lg hover:bg-slate-700/60 text-xs text-slate-300 transition">重置</button>
+      </div>
+    </div>
+
+    <!-- Live Cinematic Cruise Overlay -->
+    <div id="cinema-overlay" class="hidden fixed inset-0 z-40 pointer-events-none">
+      <!-- Top Cinema Controls -->
+      <div class="fixed top-3 left-5 right-5 flex items-center justify-between pointer-events-auto">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+          <span id="cinema-progress-label" class="text-xs font-mono tracking-wider text-amber-200 font-semibold">STARLIGHT CINEMA · 1 / 1</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openShareStudioAndRecord()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">
+            🎥 <span data-i18n="exportVideoShort">导出炫耀短视频</span>
+          </button>
+          <button onclick="stopCinematicCruise()" class="px-3 py-1.5 rounded-lg glass border-slate-600 text-xs font-semibold text-slate-200 hover:text-white transition">
+            ✕ <span data-i18n="exitCinemaBtn">退出放映</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Floating Polaroid Showcase Card during Cinema -->
+      <div id="cinema-card" class="fixed bottom-16 left-5 sm:left-8 w-[300px] sm:w-[340px] glass-strong border-amber-400/45 rounded-2xl p-3.5 shadow-2xl space-y-2.5 pointer-events-auto animate-in">
+        <div id="cinema-photo-wrap" class="relative rounded-xl overflow-hidden aspect-[16/10] bg-slate-900">
+          <img id="cinema-photo" src="" alt="" class="w-full h-full object-cover" />
+          <div id="cinema-leg-badge" class="hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/70 border border-amber-300/50 text-[11px] font-mono text-amber-200"></div>
+        </div>
+        <div>
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 id="cinema-city" class="text-lg font-extrabold text-white truncate"></h3>
+            <span id="cinema-date" class="text-xs font-mono text-amber-300 shrink-0"></span>
+          </div>
+          <div id="cinema-country-coord" class="text-xs text-slate-400 font-mono"></div>
+          <p id="cinema-note" class="text-xs text-slate-200 mt-1.5 leading-relaxed"></p>
+          <div id="cinema-song" class="text-xs text-amber-300 font-semibold mt-1.5 truncate"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -212,7 +304,6 @@
   <!-- VIEW 2: MAGNIFIED COUNTRY VIEW (CITIES ILLUMINATION)                    -->
   <!-- ======================================================================= -->
   <div id="country-view" class="view-layer country-view-hidden flex flex-col">
-    <!-- Top Bar -->
     <header class="z-20 px-4 py-3 flex flex-wrap items-center justify-between gap-3 glass border-x-0 border-t-0">
       <div class="flex items-center gap-3 min-w-0">
         <button onclick="exitCountryView()" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-amber-400/20 border border-slate-600/60 hover:border-amber-400/60 text-xs sm:text-sm font-semibold text-slate-100 transition flex items-center gap-1.5 shrink-0">
@@ -236,15 +327,12 @@
       </div>
     </header>
 
-    <!-- Pin Mode Hint Banner -->
     <div id="pin-mode-banner" class="hidden z-20 px-4 py-2 bg-amber-500/20 border-b border-amber-400/40 text-xs text-amber-200 flex items-center justify-between gap-3">
       <span id="pin-mode-banner-text">📍 <b>地图选点模式已开启</b>：直接点击下方国家地图中的任意位置，即可添加你去过的小镇或景点城市！</span>
       <button onclick="toggleAddCityPinMode(false)" data-i18n="exitPinMode" class="px-2.5 py-1 rounded-lg bg-amber-400/25 hover:bg-amber-400/40 text-amber-100 font-semibold shrink-0">退出选点</button>
     </div>
 
-    <!-- Main Split: Magnified Country Map + City Sidebar -->
     <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
-      <!-- SVG Country Map Canvas -->
       <div id="country-map-wrap" class="relative flex-1 min-h-[340px] flex items-center justify-center overflow-hidden">
         <svg id="country-svg" class="w-full h-full block"></svg>
         <div data-i18n="countryMapHint" class="absolute bottom-3 left-4 glass rounded-xl px-3 py-1.5 text-xs text-slate-300 pointer-events-none">
@@ -252,7 +340,6 @@
         </div>
       </div>
 
-      <!-- Right Sidebar: Cities List -->
       <aside class="lg:w-80 xl:w-96 glass border-y-0 border-r-0 flex flex-col max-h-[42vh] lg:max-h-none min-h-0">
         <div class="px-4 py-3 border-b border-slate-700/60 flex items-center justify-between gap-2">
           <div>
@@ -266,14 +353,13 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 1: CITY TRAVEL MEMORY STUDIO (PHOTOS + MOOD SONG + JOURNAL)       -->
+  <!-- MODAL 1: CITY TRAVEL MEMORY STUDIO                                      -->
   <!-- ======================================================================= -->
   <div id="city-modal" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="glass-strong rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-in">
-      <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-slate-700/70 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <div id="cm-icon" class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-lg shrink-0">✨</div>
+          <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-lg shrink-0">✨</div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h3 id="cm-city-name" class="text-base sm:text-lg font-bold text-slate-100 truncate"></h3>
@@ -285,10 +371,7 @@
         <button onclick="closeCityModal()" class="w-8 h-8 rounded-lg hover:bg-slate-700/70 text-slate-300 text-base flex items-center justify-center transition">✕</button>
       </div>
 
-      <!-- Modal Scrollable Body -->
       <div class="flex-1 overflow-y-auto scroll-thin p-5 space-y-6">
-
-        <!-- Section 1: Travel Photos -->
         <section class="space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -300,8 +383,6 @@
               <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" />
             </label>
           </div>
-
-          <!-- Dropzone / Photo Grid -->
           <div id="photo-dropzone" class="rounded-xl border-2 border-dashed border-slate-600/70 hover:border-amber-400/60 bg-slate-900/50 p-4 transition">
             <div id="cm-photo-empty" class="py-6 text-center space-y-1.5">
               <div class="text-3xl opacity-80">🖼️</div>
@@ -312,7 +393,6 @@
           </div>
         </section>
 
-        <!-- Section 2: Mood Soundtrack -->
         <section class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -325,7 +405,6 @@
             </div>
           </div>
 
-          <!-- Song Title & Artist Record -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label data-i18n="songTitleLabel" class="block text-xs text-slate-400 mb-1">这趟旅程的心情歌名（选填）</label>
@@ -337,10 +416,8 @@
             </div>
           </div>
 
-          <!-- Preset Soundtracks Grid -->
           <div id="song-panel-preset" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
 
-          <!-- Local MP3 Upload Panel -->
           <div id="song-panel-upload" class="hidden rounded-xl border border-slate-700/70 bg-slate-900/60 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="min-w-0">
@@ -348,9 +425,7 @@
                 <div data-i18n="audioUploadHint" class="text-xs text-slate-400 mt-0.5">支持 MP3 / M4A / WAV / OGG（建议 ≤ 12MB），将保存在本机浏览器中</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <button id="btn-preview-upload-audio" onclick="previewUploadedSong()" data-i18n="previewAudioBtn" class="hidden px-3 py-1.5 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-semibold hover:bg-amber-400/30 transition">
-                  ▶ 试听
-                </button>
+                <button id="btn-preview-upload-audio" onclick="previewUploadedSong()" data-i18n="previewAudioBtn" class="hidden px-3 py-1.5 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-semibold hover:bg-amber-400/30 transition">▶ 试听</button>
                 <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-100 transition">
                   <span data-i18n="chooseAudioBtn">选择音频文件</span>
                   <input id="audio-upload-input" type="file" accept="audio/*" class="hidden" />
@@ -360,7 +435,6 @@
           </div>
         </section>
 
-        <!-- Section 3: Travel Date & Mood Note -->
         <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label data-i18n="travelDateLabel" class="block text-xs font-semibold text-slate-300 mb-1.5">🗓️ 旅行时间</label>
@@ -373,17 +447,17 @@
         </section>
       </div>
 
-      <!-- Modal Footer -->
-      <div class="px-5 py-3.5 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-3 bg-slate-950/60">
-        <div>
+      <div class="px-5 py-3.5 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2.5 bg-slate-950/60">
+        <div class="flex items-center gap-2">
           <button id="btn-unlight-city" onclick="unlightCurrentCity()" class="hidden text-xs px-3 py-2 rounded-xl border border-rose-500/40 text-rose-300 hover:bg-rose-500/15 transition">
             取消点亮并删除回忆
           </button>
+          <button id="btn-city-boarding" onclick="shareCurrentCityBoarding()" class="hidden text-xs px-3 py-2 rounded-xl border border-amber-400/50 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 font-semibold transition">
+            🎫 <span data-i18n="cityBoardingBtn">生成本城登机牌</span>
+          </button>
         </div>
         <div class="flex items-center gap-2.5">
-          <button onclick="closeCityModal()" data-i18n="cancelBtn" class="px-4 py-2 rounded-xl border border-slate-600/70 text-xs font-medium text-slate-300 hover:text-white transition">
-            取消
-          </button>
+          <button onclick="closeCityModal()" data-i18n="cancelBtn" class="px-4 py-2 rounded-xl border border-slate-600/70 text-xs font-medium text-slate-300 hover:text-white transition">取消</button>
           <button onclick="saveCityMemory()" data-i18n="saveLightBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-105 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-amber-500/25 transition">
             ✨ 保存并点亮城市
           </button>
@@ -393,22 +467,115 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 2: FULLSCREEN PHOTO LIGHTBOX                                      -->
+  <!-- MODAL 2: SHARE STUDIO (炫耀工坊 — 3 HD POSTERS + COPY + 9:16 VIDEO!)    -->
   <!-- ======================================================================= -->
+  <div id="share-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-strong rounded-2xl w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden shadow-2xl animate-in border-amber-400/35">
+      <div class="px-5 py-3.5 border-b border-slate-700/70 flex items-center justify-between gap-3">
+        <div>
+          <h3 data-i18n="shareStudioTitle" class="text-base sm:text-lg font-extrabold text-amber-200">✨ 炫耀工坊 · 一键生成朋友圈/小红书大片</h3>
+          <p data-i18n="shareStudioSub" class="text-xs text-slate-400 mt-0.5">3 款 1080×1440 高清视觉海报模板 + 9:16 含配乐环游短视频，一键复制直发微信</p>
+        </div>
+        <button onclick="closeShareStudio()" class="w-8 h-8 rounded-lg hover:bg-slate-700/70 text-slate-300">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto scroll-thin p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Live High-Res Poster Preview -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center bg-slate-950/70 rounded-2xl border border-slate-700/60 p-3">
+          <canvas id="share-preview-canvas" class="w-full max-w-[380px] aspect-[3/4] rounded-xl shadow-2xl border border-amber-300/25"></canvas>
+        </div>
+
+        <!-- Right: Customization & One-Click Export Controls -->
+        <div class="lg:col-span-6 space-y-4">
+          <!-- Template Switcher -->
+          <div class="space-y-2">
+            <label data-i18n="chooseTemplateLabel" class="block text-xs font-bold text-slate-200">1. 选择炫耀海报风格</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button id="tpl-orbit" onclick="setShareTemplate('orbit')" class="p-2.5 rounded-xl border text-left transition space-y-1">
+                <div class="text-base">🌌</div>
+                <div data-i18n="tplOrbitName" class="text-xs font-bold">全球战绩大片</div>
+              </button>
+              <button id="tpl-boarding" onclick="setShareTemplate('boarding')" class="p-2.5 rounded-xl border text-left transition space-y-1">
+                <div class="text-base">🎫</div>
+                <div data-i18n="tplBoardingName" class="text-xs font-bold">城市登机牌</div>
+              </button>
+              <button id="tpl-polaroid" onclick="setShareTemplate('polaroid')" class="p-2.5 rounded-xl border text-left transition space-y-1">
+                <div class="text-base">🎞️</div>
+                <div data-i18n="tplPolaroidName" class="text-xs font-bold">星光拍立得墙</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Boarding Pass City Selector (shown for template B) -->
+          <div id="share-city-select-wrap" class="hidden space-y-1.5">
+            <label data-i18n="selectCityBoarding" class="block text-xs font-bold text-slate-200">选择要制作登机牌的城市</label>
+            <select id="share-city-select" onchange="refreshSharePoster()" class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 px-3 py-2 text-xs text-slate-100 focus:outline-none"></select>
+          </div>
+
+          <!-- Personalization: Name & Signature -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label data-i18n="travelerNameLabel" class="block text-xs text-slate-400 mb-1">你的旅行家昵称</label>
+              <input id="share-name-input" type="text" oninput="refreshSharePoster()" data-i18n-placeholder="travelerNamePh" placeholder="例如：Riceball / 星际旅人" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-amber-400 px-3 py-2 text-xs text-slate-100 focus:outline-none" />
+            </div>
+            <div>
+              <label data-i18n="signatureLabel" class="block text-xs text-slate-400 mb-1">海报个性签名金句</label>
+              <input id="share-sig-input" type="text" oninput="refreshSharePoster()" data-i18n-placeholder="signaturePh" placeholder="例如：把世界走成自己的一首诗" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-amber-400 px-3 py-2 text-xs text-slate-100 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- One-Click Share Actions -->
+          <div class="space-y-2.5 pt-1">
+            <label data-i18n="exportActionsLabel" class="block text-xs font-bold text-slate-200">2. 一键导出发朋友圈 / 小红书</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="copyPosterToClipboard()" class="px-4 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-105 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/25 transition">
+                📋 <span data-i18n="copyPosterBtn">复制海报（直接粘微信）</span>
+              </button>
+              <button onclick="downloadPosterPng()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/45 text-amber-200 text-xs font-bold transition">
+                ⬇ <span data-i18n="downloadPosterBtn">保存高清 PNG 海报</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 9:16 Cinematic Video Export Section -->
+          <div class="rounded-2xl bg-gradient-to-br from-indigo-950/70 to-slate-900/90 border border-sky-400/35 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div data-i18n="videoCardTitle" class="text-xs sm:text-sm font-bold text-sky-200">🎥 9:16 电影级环游地球炫耀短视频</div>
+                <div data-i18n="videoCardSub" class="text-xs text-slate-400 mt-0.5">自动串联你走过的所有城市，画出 3D 发光航线 + 浮现照片 + 混录你的心情配乐</div>
+              </div>
+            </div>
+            <div id="video-progress-wrap" class="hidden space-y-1.5">
+              <div class="flex justify-between text-xs text-sky-300 font-mono">
+                <span data-i18n="videoRecordingLabel">正在渲染 9:16 高清大片（请勿切换标签页）…</span>
+                <span id="video-progress-pct">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div id="video-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-amber-300 transition-all" style="width: 0%"></div>
+              </div>
+            </div>
+            <button id="btn-record-video" onclick="exportTravelVideo()" class="w-full py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold transition shadow-lg shadow-sky-500/20">
+              🎬 <span data-i18n="recordVideoBtn">一键录制并下载 9:16 炫耀短视频</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: LIGHTBOX -->
   <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4">
     <button onclick="closeLightbox()" class="fixed top-4 right-4 w-10 h-10 rounded-full glass text-slate-200 hover:text-white text-lg flex items-center justify-center">✕</button>
     <button onclick="stepLightbox(-1)" class="fixed left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full glass text-slate-100 hover:border-amber-400/60 text-xl flex items-center justify-center">‹</button>
     <button onclick="stepLightbox(1)" class="fixed right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full glass text-slate-100 hover:border-amber-400/60 text-xl flex items-center justify-center">›</button>
-    <img id="lb-img" src="" alt="旅行照片" class="max-w-[90vw] max-h-[76vh] rounded-xl object-contain shadow-2xl border border-slate-700/60" />
+    <img id="lb-img" src="" alt="" class="max-w-[90vw] max-h-[76vh] rounded-xl object-contain shadow-2xl border border-slate-700/60" />
     <div class="mt-4 w-full max-w-xl flex items-center gap-2">
       <input id="lb-caption" type="text" data-i18n-placeholder="lbCaptionPlaceholder" placeholder="给这张照片写一句配文…" class="flex-1 rounded-xl glass px-3.5 py-2 text-xs text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-amber-400/60" />
       <span id="lb-counter" class="text-xs text-slate-400 tabular-nums shrink-0">1 / 1</span>
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 3: ADD CUSTOM CITY                                                -->
-  <!-- ======================================================================= -->
+  <!-- MODAL 4: ADD CUSTOM CITY -->
   <div id="custom-city-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-strong rounded-2xl w-full max-w-sm p-5 space-y-4 animate-in shadow-2xl">
       <div>
@@ -426,9 +593,7 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 4: ALL FOOTPRINTS DRAWER                                          -->
-  <!-- ======================================================================= -->
+  <!-- MODAL 5: FOOTPRINTS DRAWER -->
   <div id="memories-drawer" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm flex justify-end">
     <div class="glass-strong w-full max-w-md h-full flex flex-col shadow-2xl">
       <div class="px-5 py-4 border-b border-slate-700/70 flex items-center justify-between">
@@ -438,13 +603,12 @@
         </div>
         <button onclick="closeMemoriesDrawer()" class="w-8 h-8 rounded-lg hover:bg-slate-700/70 text-slate-300">✕</button>
       </div>
+      <div id="drawer-stats-banner" class="px-4 pt-3"></div>
       <div id="drawer-list" class="flex-1 overflow-y-auto scroll-thin p-4 space-y-3"></div>
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 5: BACKUP / RESTORE                                               -->
-  <!-- ======================================================================= -->
+  <!-- MODAL 6: BACKUP / RESTORE / DEMO CONTROLS -->
   <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-strong rounded-2xl w-full max-w-md p-5 space-y-4 animate-in shadow-2xl">
       <div class="flex items-center justify-between">
@@ -463,36 +627,45 @@
           <input id="backup-import-input" type="file" accept=".json,application/json" class="hidden" />
         </label>
       </div>
+      <div class="pt-3 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <button onclick="loadDemoJourney(); closeBackupModal();" data-i18n="demoLoadShort" class="px-3 py-1.5 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-200 hover:bg-amber-400/25 font-semibold transition">
+          ✨ 载入 7 城示范旅程
+        </button>
+        <button onclick="clearDemoJourney()" data-i18n="demoClearShort" class="px-3 py-1.5 rounded-lg border border-rose-500/40 text-rose-300 hover:bg-rose-500/15 transition">
+          🧹 仅清除示范数据
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- FLOATING MINI VINYL MUSIC PLAYER                                        -->
-  <!-- ======================================================================= -->
-  <div id="mini-player" class="hidden fixed bottom-16 right-4 z-30 glass-strong rounded-2xl px-3.5 py-2.5 flex items-center gap-3 shadow-2xl border-amber-400/35 max-w-[310px]">
+  <!-- FLOATING MINI VINYL MUSIC PLAYER WITH LIVE SPECTRUM VISUALIZER -->
+  <div id="mini-player" class="hidden fixed bottom-16 right-4 z-30 glass-strong rounded-2xl px-3.5 py-2.5 flex items-center gap-3 shadow-2xl border-amber-400/35 max-w-[330px] zen-fade zen-hide">
     <div id="mp-vinyl" class="w-9 h-9 rounded-full bg-gradient-to-tr from-slate-900 via-amber-500/40 to-slate-800 border border-amber-300/60 flex items-center justify-center text-sm shrink-0 vinyl-spin">
       🎵
     </div>
     <div class="min-w-0 flex-1">
       <div id="mp-title" class="text-xs font-bold text-amber-200 truncate"></div>
-      <div id="mp-sub" class="text-xs text-slate-400 truncate"></div>
+      <div class="flex items-center gap-2 mt-0.5">
+        <div id="mp-spectrum" class="flex items-end gap-[2px] h-3 shrink-0"></div>
+        <div id="mp-sub" class="text-xs text-slate-400 truncate"></div>
+      </div>
     </div>
     <button id="mp-toggle" onclick="toggleGlobalPlayer()" class="w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center shrink-0 hover:bg-amber-300 transition">
       ⏸
     </button>
-    <button onclick="stopGlobalPlayer()" class="text-xs text-slate-400 hover:text-slate-200 px-1" title="关闭播放器">✕</button>
+    <button onclick="stopGlobalPlayer()" class="text-xs text-slate-400 hover:text-slate-200 px-1">✕</button>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 glass-strong border-amber-400/60 text-amber-100 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-2xl"></div>
 
-  <!-- Offline Local Libraries (Zero CORS on file://) -->
+  <!-- Offline Local Libraries -->
   <script src="./assets/d3-array.min.js"></script>
   <script src="./assets/d3-geo.min.js"></script>
   <script src="./assets/topojson-client.min.js"></script>
   <script src="./assets/world-data.js"></script>
   <script src="./assets/geo-cities-zh.js"></script>
   <script src="./assets/audio-storage.js"></script>
+  <script src="./assets/share-studio.js"></script>
   <script src="./assets/app.js"></script>
 </body>
 </html>

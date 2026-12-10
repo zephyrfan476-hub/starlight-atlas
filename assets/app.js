@@ -1,5 +1,5 @@
 // =============================================================================
-// Starlight Atlas — 3D Travel Globe, Country Zoom-In, Photos, Mood Music & i18n
+// Starlight Atlas 2.0 — Cinematic Cosmic 3D Travel Globe & Flex Share Studio
 // =============================================================================
 (function () {
   'use strict';
@@ -8,23 +8,42 @@
   // 1. I18N DICTIONARY (中文 / English)
   // ---------------------------------------------------------------------------
   const LANG_KEY = 'starlight_atlas_lang_v1';
+  const PROFILE_KEY = 'starlight_atlas_profile_v1';
 
   const I18N = {
     zh: {
-      pageTitle: '星辰旅图 · 世界旅行点亮地球',
-      appTitle: '星辰旅图 · 旅行点亮地球',
+      pageTitle: '星辰旅图 · 3D 星空旅行点亮地球',
+      appTitle: '星辰旅图',
       searchPlaceholder: '搜索国家飞往打卡（如 日本 / 法国）',
-      myFootprints: '我的足迹',
+      shareStudioBtn: '炫耀工坊',
+      travelMovieBtn: '旅行电影',
+      fateGlobeBtn: '下一站',
+      myFootprints: '足迹',
       backup: '备份',
+      demoInviteText: '想先直观体验 3 档点亮、3D 发光航线和炫耀大片？',
+      demoLoadBtn: '✨ 载入示范旅程',
+      demoLoadShort: '✨ 载入 7 城示范旅程',
+      demoClearShort: '🧹 仅清除示范数据',
+      exitZenBtn: '退出净屏截屏',
+      fateCardEyebrow: '🎲 命运地球仪 · 你的下一站',
+      fateAgainBtn: '🎲 再抽一次',
+      fateEnterBtn: '✈️ 飞进去看看',
       legendTitle: '✨ 国家点亮亮度等级',
       legendLv0: '0 城 · 未探索',
       legendLv1: '1 城 · 微亮',
       legendLv2: '2 城 · 较亮',
       legendLv3: '3 城+ · 最高亮',
-      globeGuide: '拖动旋转地球 · 滚轮缩放 · 点击任意国家放大查看并点亮城市',
-      autoSpinOn: '⟳ 自动自转',
-      autoSpinOff: '⏸ 已停自转',
+      globeGuide: '拖动旋转地球 · 滚轮缩放 · 点击任意国家放大点亮城市',
+      arcsOn: '✈️ 航线',
+      arcsOff: '✈️ 隐航线',
+      solarOn: '☀️ 昼夜',
+      solarOff: '🌌 永夜',
+      zenBtn: '🎭 净屏',
+      autoSpinOn: '⟳ 自转',
+      autoSpinOff: '⏸ 停转',
       resetView: '重置',
+      exportVideoShort: '导出炫耀短视频',
+      exitCinemaBtn: '退出放映',
       backToGlobe: '返回地球',
       pinModeBtn: '地图标点添加城市',
       pinModeBtnExit: '退出选点模式',
@@ -55,8 +74,27 @@
       moodNotePlaceholder: '写下这座城市留给你最难忘的气味、晚霞或心情…',
       cancelBtn: '取消',
       saveLightBtn: '✨ 保存并点亮城市',
+      cityBoardingBtn: '生成本城登机牌',
       unlightPresetBtn: '取消点亮并删除回忆',
       deleteCustomBtn: '删除此自定义城市及回忆',
+      shareStudioTitle: '✨ 炫耀工坊 · 一键生成朋友圈/小红书大片',
+      shareStudioSub: '3 款 1080×1440 高清海报模板 + 9:16 含配乐环游短视频，一键复制直发微信',
+      chooseTemplateLabel: '1. 选择炫耀海报风格',
+      tplOrbitName: '全球战绩大片',
+      tplBoardingName: '城市登机牌',
+      tplPolaroidName: '星光拍立得墙',
+      selectCityBoarding: '选择要制作登机牌的城市',
+      travelerNameLabel: '你的旅行家昵称',
+      travelerNamePh: '例如：星际旅人',
+      signatureLabel: '海报个性签名金句',
+      signaturePh: '例如：把世界走成自己的一首诗',
+      exportActionsLabel: '2. 一键导出发朋友圈 / 小红书',
+      copyPosterBtn: '复制海报（直接粘微信）',
+      downloadPosterBtn: '保存高清 PNG 海报',
+      videoCardTitle: '🎥 9:16 电影级环游地球炫耀短视频',
+      videoCardSub: '自动串联你走过的所有城市，画出 3D 发光航线 + 浮现照片 + 混录你的心情配乐',
+      videoRecordingLabel: '正在渲染 9:16 高清大片（请勿切换标签页）…',
+      recordVideoBtn: '一键录制并下载 9:16 炫耀短视频',
       lbCaptionPlaceholder: '给这张照片写一句配文…',
       customCityTitle: '📍 添加自定义城市 / 打卡地',
       customCityLabel: '城市或目的地名称',
@@ -67,7 +105,10 @@
       backupModalDesc: '你的所有点亮记录、照片和本地配乐都私密保存在本机浏览器数据库中（无需联网）。建议定期导出一个 .json 记忆备份包，换电脑或换浏览器也能一键还原！',
       exportBackupBtn: '⬇ 导出记忆备份包 (.json)',
       importBackupBtn: '⬆ 导入备份包恢复',
-      globalStats: (c, ct, p) => `已点亮 ${c} 国 · ${ct} 城 · ${p} 张旅行照片`,
+      globalStats: (c, ct, km, loops) =>
+        km > 0
+          ? `已点亮 ${c} 国 · ${ct} 城 · ${km.toLocaleString()} km (≈${loops.toFixed(2)}圈)`
+          : `已点亮 ${c} 国 · ${ct} 城 · 0 km`,
       noCountryMatch: '没有找到匹配的国家',
       lvlLabel: ['未探索', 'Lv.1 微亮', 'Lv.2 较亮', 'Lv.3 最高亮'],
       lvlShort: ['未探索', '1 城 · 微亮', '2 城 · 较亮', '3 城+ · 最高亮'],
@@ -102,9 +143,9 @@
       confirmUnlightPreset: (name) => `确定要取消点亮「${name}」并删除该城市的照片与记忆吗？`,
       toastDeletedCustom: (name) => `已彻底删除自定义城市 ${name}`,
       toastUnlitPreset: (name) => `已取消点亮 ${name}`,
-      drawerSummary: (c, ct) => `共点亮 ${c} 个国家 · ${ct} 座城市`,
+      drawerSummary: (c, ct, km) => `共点亮 ${c} 国 · ${ct} 城 · 累计跨越 ${km.toLocaleString()} km`,
       drawerEmpty1: '还没有点亮任何城市哦',
-      drawerEmpty2: '去点击地球上的任意国家，上传第一张旅途照片吧！',
+      drawerEmpty2: '点击地球上的任意国家，或载入示范旅程立刻体验炫耀大片！',
       drawerPhotosSong: (p, s) => `📸 ${p} 张照片 · 🎵 ${s}`,
       toastExporting: '正在打包全部照片、点亮记录与心情配乐…',
       toastExportDone: '✅ 记忆备份包已导出！',
@@ -113,26 +154,53 @@
       toastImportFail: (m) => `导入失败：${m}`,
       backupFilePrefix: '星辰旅图备份',
       coordHint: (country, lat, lng) => `${country} · 精准坐标 ${lat}°, ${lng}°`,
+      toastCopiedPoster: '✅ 高清海报已复制到剪贴板！直接去微信/小红书粘贴发送吧',
+      toastCopyFallback: '浏览器限制自动复制，已为你直接下载高清 PNG 海报！',
+      toastPosterSaved: '✅ 1080×1440 高清海报已保存！',
+      toastNeedCityMovie: '请先点亮至少 1 座城市（或点底部「载入示范旅程」立刻体验大片）！',
+      toastVideoDone: '🎬 9:16 炫耀短视频已导出！直接发朋友圈/小红书/视频号吧',
+      toastDemoLoaded: '✨ 已载入 7 城跨洲示范旅程！快去试试「炫耀工坊」和「旅行电影」吧',
+      toastDemoCleared: '🧹 已清空全部示范旅程数据，你的真实旅行记录完好保留',
+      toastAllExplored: '👑 太强了！地球上所有国家都被你点亮啦！',
+      zenEnteredToast: '🎭 已进入净屏模式，方便截图录屏（按 Esc 退出）',
     },
     en: {
-      pageTitle: 'Starlight Atlas · Travel Globe & Photo Vault',
-      appTitle: 'Starlight Atlas · Travel Globe',
+      pageTitle: 'Starlight Atlas · 3D Cosmic Travel Globe',
+      appTitle: 'Starlight Atlas',
       searchPlaceholder: 'Search country to fly (e.g. Japan / France)',
+      shareStudioBtn: 'Share Studio',
+      travelMovieBtn: 'Travel Film',
+      fateGlobeBtn: 'Fate Spin',
       myFootprints: 'Footprints',
       backup: 'Backup',
+      demoInviteText: 'Want to preview 3-tier glow, 3D flight arcs & posters right away?',
+      demoLoadBtn: '✨ Load Demo Trip',
+      demoLoadShort: '✨ Load 7-City Demo Trip',
+      demoClearShort: '🧹 Clear Demo Data Only',
+      exitZenBtn: 'Exit Clean Mode',
+      fateCardEyebrow: '🎲 Fate Globe · Your Next Destination',
+      fateAgainBtn: '🎲 Spin Again',
+      fateEnterBtn: '✈️ Explore Now',
       legendTitle: '✨ Country Glow Levels',
       legendLv0: '0 cities · Unexplored',
       legendLv1: '1 city · Faint',
       legendLv2: '2 cities · Bright',
       legendLv3: '3+ cities · Radiant',
       globeGuide: 'Drag to spin · Scroll to zoom · Click any country to light up cities',
-      autoSpinOn: '⟳ Auto-Spin',
-      autoSpinOff: '⏸ Paused',
+      arcsOn: '✈️ Arcs',
+      arcsOff: '✈️ No Arcs',
+      solarOn: '☀️ Day/Night',
+      solarOff: '🌌 Night',
+      zenBtn: '🎭 Clean',
+      autoSpinOn: '⟳ Spin',
+      autoSpinOff: '⏸ Static',
       resetView: 'Reset',
+      exportVideoShort: 'Export 9:16 Video',
+      exitCinemaBtn: 'Exit Cinema',
       backToGlobe: 'Back to Globe',
       pinModeBtn: 'Pin Custom City',
       pinModeBtnExit: 'Exit Pin Mode',
-      pinModeBanner: '📍 <b>Map Pin Mode Active</b>: Click anywhere on the country map below to pin a custom city or destination!',
+      pinModeBanner: '📍 <b>Map Pin Mode Active</b>: Click anywhere on the country map below to pin a custom city or spot!',
       exitPinMode: 'Done',
       countryMapHint: 'Click any city beacon to upload photos and choose a mood soundtrack',
       cityListTitle: 'Cities Checklist',
@@ -146,7 +214,7 @@
       songTabPreset: 'Ambient Tracks',
       songTabUpload: 'Upload Audio',
       songTitleLabel: 'Song Title for This Trip (Optional)',
-      songTitlePlaceholder: 'e.g. City of Stars / Yellow / Merry Christmas Mr. Lawrence',
+      songTitlePlaceholder: 'e.g. City of Stars / Yellow',
       songArtistLabel: 'Artist / Note (Optional)',
       songArtistPlaceholder: 'e.g. Coldplay / Ryuichi Sakamoto',
       audioUploadEmpty: 'No local audio file selected yet',
@@ -159,8 +227,27 @@
       moodNotePlaceholder: 'Capture a favorite scent, sunset, or feeling from this city…',
       cancelBtn: 'Cancel',
       saveLightBtn: '✨ Save & Light Up City',
+      cityBoardingBtn: 'City Boarding Pass',
       unlightPresetBtn: 'Unlight & Delete Memories',
       deleteCustomBtn: 'Delete Custom City & Memories',
+      shareStudioTitle: '✨ Share Studio · Social Posters & 9:16 Film',
+      shareStudioSub: '3 HD 1080×1440 poster templates + 9:16 travel film with baked-in soundtrack',
+      chooseTemplateLabel: '1. Choose Editorial Poster Style',
+      tplOrbitName: 'Global Orbit Card',
+      tplBoardingName: 'City Boarding Pass',
+      tplPolaroidName: 'Polaroid Collage',
+      selectCityBoarding: 'Choose City for Boarding Pass',
+      travelerNameLabel: 'Traveler Name',
+      travelerNamePh: 'e.g. Starlight Traveler',
+      signatureLabel: 'Custom Signature Quote',
+      signaturePh: 'e.g. Collecting starlight across every latitude.',
+      exportActionsLabel: '2. One-Click Share & Export',
+      copyPosterBtn: 'Copy Image to Clipboard',
+      downloadPosterBtn: 'Download HD PNG Poster',
+      videoCardTitle: '🎥 9:16 Cinematic 3D Travel Film',
+      videoCardSub: 'Flies city-to-city with glowing 3D arcs, Polaroids & your soundtrack',
+      videoRecordingLabel: 'Rendering 9:16 HD film (keep tab open)…',
+      recordVideoBtn: 'Record & Download 9:16 Video',
       lbCaptionPlaceholder: 'Write a caption for this photo…',
       customCityTitle: '📍 Pin Custom City / Spot',
       customCityLabel: 'City or Destination Name',
@@ -171,7 +258,10 @@
       backupModalDesc: 'All lit cities, photos, and local audio live privately in your local browser database (offline). Export a .json backup anytime to transfer or safeguard your memories.',
       exportBackupBtn: '⬇ Export Backup (.json)',
       importBackupBtn: '⬆ Import Backup',
-      globalStats: (c, ct, p) => `${c} Countries · ${ct} Cities · ${p} Photos Lit`,
+      globalStats: (c, ct, km, loops) =>
+        km > 0
+          ? `${c} Countries · ${ct} Cities · ${km.toLocaleString()} km (${loops.toFixed(2)}× Earth)`
+          : `${c} Countries · ${ct} Cities · 0 km`,
       noCountryMatch: 'No matching countries found',
       lvlLabel: ['Unexplored', 'Lv.1 Faint', 'Lv.2 Bright', 'Lv.3 Radiant'],
       lvlShort: ['Unexplored', '1 city · Faint', '2 cities · Bright', '3+ · Radiant'],
@@ -206,9 +296,9 @@
       confirmUnlightPreset: (name) => `Unlight "${name}" and delete its stored photos and memories?`,
       toastDeletedCustom: (name) => `Deleted custom city "${name}"`,
       toastUnlitPreset: (name) => `Unlit "${name}"`,
-      drawerSummary: (c, ct) => `${c} Countries · ${ct} Cities Lit`,
+      drawerSummary: (c, ct, km) => `${c} Countries · ${ct} Cities · ${km.toLocaleString()} km`,
       drawerEmpty1: 'No cities lit up yet',
-      drawerEmpty2: 'Click any country on the globe to upload your first travel memory!',
+      drawerEmpty2: 'Click any country on the globe or load the demo trip to preview Share Studio!',
       drawerPhotosSong: (p, s) => `📸 ${p} photos · 🎵 ${s}`,
       toastExporting: 'Packaging all photos, cities, and soundtracks…',
       toastExportDone: '✅ Backup file exported!',
@@ -217,6 +307,15 @@
       toastImportFail: (m) => `Import failed: ${m}`,
       backupFilePrefix: 'starlight-atlas-backup',
       coordHint: (country, lat, lng) => `${country} · Pinned at ${lat}°, ${lng}°`,
+      toastCopiedPoster: '✅ HD poster copied! Paste directly into WeChat / socials!',
+      toastCopyFallback: 'Clipboard blocked; downloaded HD PNG poster directly!',
+      toastPosterSaved: '✅ 1080×1440 HD poster downloaded!',
+      toastNeedCityMovie: 'Light up at least 1 city first (or click "Load Demo Trip" to preview)!',
+      toastVideoDone: '🎬 9:16 travel film exported! Ready to share!',
+      toastDemoLoaded: '✨ Loaded 7-city demo journey! Try Share Studio & Travel Film now!',
+      toastDemoCleared: '🧹 Demo journey cleared — your real memories are untouched!',
+      toastAllExplored: '👑 Incredible! You have illuminated every country on Earth!',
+      zenEnteredToast: '🎭 Clean screenshot mode enabled (press Esc to exit)',
     },
   };
 
@@ -227,25 +326,36 @@
   const player = new window.MoodPlayer();
 
   function loadSavedLang() {
-    try {
-      const v = localStorage.getItem(LANG_KEY);
-      if (v === 'zh' || v === 'en') return v;
-    } catch (_) {}
+    try { const v = localStorage.getItem(LANG_KEY); if (v === 'zh' || v === 'en') return v; } catch (_) {}
     return 'zh';
   }
+  function loadProfile() {
+    try { const raw = localStorage.getItem(PROFILE_KEY); if (raw) return JSON.parse(raw); } catch (_) {}
+    return { name: '', signature: '' };
+  }
+  function saveProfile(p) {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (_) {}
+  }
+
+  const savedProfile = loadProfile();
 
   const state = {
     lang: loadSavedLang(),
-    view: 'globe', // 'globe' | 'country'
+    view: 'globe',
     countries: [],
     countryById: new Map(),
     memories: new Map(),
     customCitiesByCountry: new Map(),
+    coverThumbCache: new Map(), // cityKey -> thumbUrl (for instant Hover Polaroids & Share Studio!)
+    stats: null,
 
-    // Globe state
+    // Globe visual state
     rotation: [-105, -24, 0],
     scaleFactor: 1.0,
     autoSpin: true,
+    showFlightArcs: true,
+    solarMode: true,
+    zenMode: false,
     isDragging: false,
     dragStart: null,
     dragMoved: 0,
@@ -253,6 +363,26 @@
     hoveredCountry: null,
     flyAnim: null,
     stars: [],
+    meteors: [],
+
+    // Stardust particle burst FX
+    particles: [],
+
+    // Live Cinema Cruise state
+    cinemaActive: false,
+    cinemaStops: [],
+    cinemaIdx: 0,
+    cinemaTimer: null,
+
+    // Fate Globe state
+    fateCountry: null,
+
+    // Share Studio state
+    shareTemplate: 'orbit', // 'orbit' | 'boarding' | 'polaroid'
+    shareCityKey: null,
+    travelerName: savedProfile.name || '',
+    signature: savedProfile.signature || '',
+    isRecordingVideo: false,
 
     // Country zoom state
     activeCountry: null,
@@ -276,31 +406,15 @@
     return typeof val === 'function' ? val(...args) : val;
   }
 
-  function countryLabel(country) {
-    if (!country) return '';
-    return state.lang === 'en' ? (country.nameEn || country.nameZh) : country.nameZh;
-  }
+  function countryLabel(c) { return !c ? '' : (state.lang === 'en' ? (c.nameEn || c.nameZh) : c.nameZh); }
+  function countrySubLabel(c) { return !c ? '' : (state.lang === 'en' ? c.nameZh : c.nameEn); }
+  function cityLabel(c) { return !c ? '' : (state.lang === 'en' ? (c.en || c.cityNameEn || c.name || c.cityName) : (c.name || c.cityName)); }
+  function presetLabel(p) { return !p ? '' : (state.lang === 'en' ? (p.nameEn || p.name) : p.name); }
 
-  function countrySubLabel(country) {
-    if (!country) return '';
-    return state.lang === 'en' ? country.nameZh : country.nameEn;
-  }
-
-  function cityLabel(city) {
-    if (!city) return '';
-    return state.lang === 'en' ? (city.en || city.name) : city.name;
-  }
-
-  function presetLabel(preset) {
-    if (!preset) return '';
-    return state.lang === 'en' ? (preset.nameEn || preset.name) : preset.name;
-  }
-
-  // Brightness tier visual styles (0 = unvisited, 1 = faint, 2 = medium, 3 = max radiant)
   const LEVEL_STYLES = {
     0: {
       globeFill: '#17223a',
-      globeStroke: 'rgba(148, 163, 184, 0.26)',
+      globeStroke: 'rgba(148, 163, 184, 0.25)',
       globeGlow: 0,
       mapFill: '#18243f',
       mapStroke: 'rgba(148, 163, 184, 0.45)',
@@ -308,52 +422,36 @@
     },
     1: {
       globeFill: 'rgba(251, 191, 36, 0.30)',
-      globeStroke: 'rgba(251, 191, 36, 0.68)',
-      globeGlow: 7,
+      globeStroke: 'rgba(251, 191, 36, 0.70)',
+      globeGlow: 8,
       mapFill: 'rgba(251, 191, 36, 0.19)',
       mapStroke: 'rgba(251, 191, 36, 0.72)',
       badgeCls: 'bg-amber-500/20 text-amber-200 border border-amber-400/40',
     },
     2: {
       globeFill: 'rgba(251, 191, 36, 0.58)',
-      globeStroke: 'rgba(252, 211, 77, 0.92)',
-      globeGlow: 16,
+      globeStroke: 'rgba(252, 211, 77, 0.94)',
+      globeGlow: 17,
       mapFill: 'rgba(251, 191, 36, 0.34)',
       mapStroke: 'rgba(252, 211, 77, 0.92)',
       badgeCls: 'bg-amber-400/30 text-amber-100 border border-amber-300/60',
     },
     3: {
-      globeFill: 'rgba(253, 224, 71, 0.90)',
+      globeFill: 'rgba(253, 224, 71, 0.92)',
       globeStroke: '#fef08a',
-      globeGlow: 28,
+      globeGlow: 30,
       mapFill: 'rgba(253, 224, 71, 0.48)',
       mapStroke: '#fef08a',
-      badgeCls: 'bg-yellow-300 text-slate-950 font-bold shadow-[0_0_12px_rgba(253,224,71,0.7)]',
+      badgeCls: 'bg-yellow-300 text-slate-950 font-bold shadow-[0_0_12px_rgba(253,224,71,0.75)]',
     },
   };
 
-  function getBrightnessLevel(cityCount) {
-    if (cityCount >= 3) return 3;
-    if (cityCount === 2) return 2;
-    if (cityCount === 1) return 1;
-    return 0;
-  }
-
-  function makeCityKey(countryId, cityId) {
-    return `${countryId}::${cityId}`;
-  }
-
+  function getBrightnessLevel(cnt) { return cnt >= 3 ? 3 : cnt === 2 ? 2 : cnt === 1 ? 1 : 0; }
+  function makeCityKey(cid, cityId) { return `${cid}::${cityId}`; }
   function escHtml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-
-  function uid(prefix) {
-    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-  }
+  function uid(prefix) { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`; }
 
   let toastTimer = null;
   function showToast(msg, duration = 3200) {
@@ -365,27 +463,82 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 3. LANGUAGE APPLICATION
+  // 3. STARDUST CELEBRATION PARTICLE FX
+  // ---------------------------------------------------------------------------
+  const fxCanvas = document.getElementById('fx-canvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  let fxW = window.innerWidth, fxH = window.innerHeight;
+
+  function resizeFx() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxW = window.innerWidth; fxH = window.innerHeight;
+    fxCanvas.width = Math.round(fxW * dpr);
+    fxCanvas.height = Math.round(fxH * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawnStardustBurst(x = fxW / 2, y = fxH / 2, big = false) {
+    const count = big ? 75 : 42;
+    const colors = ['#fef08a', '#fbbf24', '#38bdf8', '#ffffff', '#f472b6'];
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+      const spd = (big ? 2.6 : 1.8) + Math.random() * (big ? 6.5 : 4.2);
+      state.particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.8,
+        r: 1.8 + Math.random() * 2.8,
+        life: 1,
+        decay: 0.013 + Math.random() * 0.014,
+        color: colors[i % colors.length],
+      });
+    }
+  }
+
+  function renderFxParticles() {
+    if (!state.particles.length) {
+      fxCtx.clearRect(0, 0, fxW, fxH);
+      return;
+    }
+    fxCtx.clearRect(0, 0, fxW, fxH);
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.97;
+      p.vy = p.vy * 0.97 + 0.05;
+      p.life -= p.decay;
+      if (p.life <= 0) { state.particles.splice(i, 1); continue; }
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, p.life);
+      fxCtx.fillStyle = p.color;
+      fxCtx.shadowColor = p.color;
+      fxCtx.shadowBlur = 10;
+      fxCtx.beginPath();
+      fxCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+      fxCtx.fill();
+      fxCtx.restore();
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. LANGUAGE APPLICATION
   // ---------------------------------------------------------------------------
   function applyLanguageUI() {
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
     document.title = t('pageTitle');
 
-    // Language toggle buttons
     const zhBtn = document.getElementById('lang-btn-zh');
     const enBtn = document.getElementById('lang-btn-en');
     if (zhBtn && enBtn) {
-      zhBtn.className =
-        state.lang === 'zh'
-          ? 'px-2.5 py-1.5 rounded-lg font-semibold bg-amber-400 text-slate-950 transition'
-          : 'px-2.5 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition';
-      enBtn.className =
-        state.lang === 'en'
-          ? 'px-2.5 py-1.5 rounded-lg font-semibold bg-amber-400 text-slate-950 transition'
-          : 'px-2.5 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition';
+      zhBtn.className = state.lang === 'zh'
+        ? 'px-2 py-1.5 rounded-lg font-semibold bg-amber-400 text-slate-950 transition'
+        : 'px-2 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition';
+      enBtn.className = state.lang === 'en'
+        ? 'px-2 py-1.5 rounded-lg font-semibold bg-amber-400 text-slate-950 transition'
+        : 'px-2 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition';
     }
 
-    // Static i18n elements
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.getAttribute('data-i18n');
       if (I18N[state.lang][k] !== undefined) el.textContent = t(k);
@@ -395,21 +548,18 @@
       if (I18N[state.lang][k] !== undefined) el.setAttribute('placeholder', t(k));
     });
 
-    // Pin mode banner HTML
     const pinBannerText = document.getElementById('pin-mode-banner-text');
     if (pinBannerText) pinBannerText.innerHTML = t('pinModeBanner');
 
-    // Dynamic controls
-    updateAutoSpinUI();
+    updateControlButtonsUI();
     updatePinModeUI();
-    updateGlobalStats();
+    refreshTravelStats();
 
     if (state.view === 'country' && state.activeCountry) {
       document.getElementById('cv-title').textContent = countryLabel(state.activeCountry);
       document.getElementById('cv-en').textContent = countrySubLabel(state.activeCountry);
       renderCountryView();
     }
-
     if (state.editingCity) {
       const country = state.countryById.get(state.editingCity.countryId);
       document.getElementById('cm-city-name').textContent = cityLabel(state.editingCity);
@@ -419,7 +569,9 @@
       renderMoodPresets();
       updateUploadAudioUI();
     }
-
+    if (!document.getElementById('share-modal').classList.contains('hidden')) {
+      refreshSharePoster();
+    }
     if (!document.getElementById('memories-drawer').classList.contains('hidden')) {
       openMemoriesDrawer();
     }
@@ -433,49 +585,33 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 4. GEO DATA PREPARATION (Merge & Filter Mainland for Crisp Country Zoom)
+  // 5. GEO DATA PREPARATION
   // ---------------------------------------------------------------------------
   function degDist(a, b) {
     let dlng = Math.abs(a[0] - b[0]);
     if (dlng > 180) dlng = 360 - dlng;
-    const dlat = Math.abs(a[1] - b[1]);
-    return Math.hypot(dlng, dlat);
+    return Math.hypot(dlng, Math.abs(a[1] - b[1]));
   }
 
   function buildMainlandFeature(id, feature) {
     const focus = window.MAINLAND_FOCUS[id];
-    if (!focus || !feature.geometry || feature.geometry.type !== 'MultiPolygon') {
-      return feature;
-    }
+    if (!focus || !feature.geometry || feature.geometry.type !== 'MultiPolygon') return feature;
     const kept = feature.geometry.coordinates.filter((polyCoords) => {
-      const polyFeat = { type: 'Feature', geometry: { type: 'Polygon', coordinates: polyCoords } };
-      const c = d3.geoCentroid(polyFeat);
+      const c = d3.geoCentroid({ type: 'Feature', geometry: { type: 'Polygon', coordinates: polyCoords } });
       return Number.isFinite(c[0]) && degDist(c, focus.center) <= focus.maxDistDeg;
     });
-    if (!kept.length) return feature;
-    return {
-      type: 'Feature',
-      id: feature.id,
-      properties: feature.properties,
-      geometry: { type: 'MultiPolygon', coordinates: kept },
-    };
+    return kept.length
+      ? { type: 'Feature', id: feature.id, properties: feature.properties, geometry: { type: 'MultiPolygon', coordinates: kept } }
+      : feature;
   }
 
   function initGeoData() {
-    const rawFeatures = topojson.feature(
-      window.WORLD_TOPOJSON,
-      window.WORLD_TOPOJSON.objects.countries
-    ).features;
-
+    const rawFeatures = topojson.feature(window.WORLD_TOPOJSON, window.WORLD_TOPOJSON.objects.countries).features;
     const chinaFeat = rawFeatures.find((f) => String(f.id) === '156');
     const twFeat = rawFeatures.find((f) => String(f.id) === '158');
     if (chinaFeat && twFeat && chinaFeat.geometry && twFeat.geometry) {
-      const toPolys = (geom) =>
-        geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
-      chinaFeat.geometry = {
-        type: 'MultiPolygon',
-        coordinates: [...toPolys(chinaFeat.geometry), ...toPolys(twFeat.geometry)],
-      };
+      const toPolys = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
+      chinaFeat.geometry = { type: 'MultiPolygon', coordinates: [...toPolys(chinaFeat.geometry), ...toPolys(twFeat.geometry)] };
     }
 
     const list = [];
@@ -488,23 +624,18 @@
       const focus = window.MAINLAND_FOCUS[rawId];
       const centroid = focus ? focus.center : d3.geoCentroid(mainlandFeature);
       const entry = {
-        id: rawId,
-        nameZh,
-        nameEn,
-        feature: f,
-        mainlandFeature,
+        id: rawId, nameZh, nameEn, feature: f, mainlandFeature,
         center: Number.isFinite(centroid[0]) ? centroid : [0, 0],
       };
       list.push(entry);
       state.countryById.set(rawId, entry);
     }
-
     list.sort((a, b) => a.nameZh.localeCompare(b.nameZh, 'zh-CN'));
     state.countries = list;
   }
 
   // ---------------------------------------------------------------------------
-  // 5. MEMORY & STATS HELPERS
+  // 6. MEMORY, THUMBNAIL CACHE & STATS HELPERS
   // ---------------------------------------------------------------------------
   function getCountryMemories(countryId) {
     const res = [];
@@ -520,111 +651,131 @@
     return [...presets, ...customs].map((c) => {
       const cityKey = makeCityKey(country.id, c.cityId);
       const mem = state.memories.get(cityKey) || null;
-      return {
-        ...c,
-        countryId: country.id,
-        cityKey,
-        visited: Boolean(mem && mem.visited),
-        memory: mem,
-      };
+      return { ...c, countryId: country.id, cityKey, visited: Boolean(mem && mem.visited), memory: mem };
     });
   }
 
-  function updateGlobalStats() {
-    const litCountries = new Set();
-    let litCities = 0;
-    let totalPhotos = 0;
+  function refreshTravelStats() {
+    state.stats = window.computeTravelStats([...state.memories.values()], state.countryById, d3, state.lang);
+    const s = state.stats;
+    document.getElementById('global-stats').textContent =
+      t('globalStats', s.litCountriesCount, s.litCitiesCount, s.totalKm, s.earthLoops);
+    document.getElementById('rank-pill').textContent = `${s.rank.icon} ${s.rank.title}`;
+    document.getElementById('demo-invite-pill').classList.toggle('hidden', s.litCitiesCount > 0);
+  }
+
+  async function hydrateCoverThumbs() {
+    state.coverThumbCache.clear();
     for (const mem of state.memories.values()) {
-      if (mem.visited) {
-        litCountries.add(mem.countryId);
-        litCities++;
-        totalPhotos += (mem.photos || []).length;
+      if (mem.visited && mem.photos && mem.photos.length) {
+        const rec = await store.getBlob(mem.photos[0].id);
+        if (rec) state.coverThumbCache.set(mem.cityKey, rec.thumbUrl || rec.dataUrl);
       }
     }
-    document.getElementById('global-stats').textContent =
-      t('globalStats', litCountries.size, litCities, totalPhotos);
   }
 
   // ---------------------------------------------------------------------------
-  // 6. 3D DRAGGABLE EARTH GLOBE (Canvas + d3.geoOrthographic)
+  // 7. CINEMATIC 3D EARTH GLOBE (Parallax Stars, Meteors, Solar, 3D Flight Arcs)
   // ---------------------------------------------------------------------------
   const canvas = document.getElementById('globe-canvas');
   const ctx = canvas.getContext('2d');
   const globeProjection = d3.geoOrthographic().clipAngle(90).precision(0.4);
   const globePath = d3.geoPath(globeProjection, ctx);
   const graticule = d3.geoGraticule10();
-  let canvasW = window.innerWidth;
-  let canvasH = window.innerHeight;
-  let baseRadius = 260;
+  let canvasW = window.innerWidth, canvasH = window.innerHeight, baseRadius = 260;
 
   function initStars() {
-    state.stars = Array.from({ length: 220 }, () => ({
+    state.stars = Array.from({ length: 280 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: Math.random() * 1.35 + 0.35,
+      depth: 0.35 + Math.random() * 0.9,
+      r: Math.random() * 1.45 + 0.3,
       baseAlpha: Math.random() * 0.55 + 0.2,
-      speed: Math.random() * 0.002 + 0.0006,
+      speed: Math.random() * 0.002 + 0.0005,
       phase: Math.random() * Math.PI * 2,
+      warm: Math.random() < 0.14,
     }));
+  }
+
+  function maybeSpawnMeteor() {
+    if (state.meteors.length < 2 && Math.random() < 0.0045) {
+      state.meteors.push({
+        x: Math.random() * canvasW * 0.8 + canvasW * 0.1,
+        y: Math.random() * canvasH * 0.35,
+        vx: 7 + Math.random() * 5,
+        vy: 3.5 + Math.random() * 3,
+        life: 1,
+      });
+    }
   }
 
   function resizeGlobe() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvasW = window.innerWidth;
-    canvasH = window.innerHeight;
+    canvasW = window.innerWidth; canvasH = window.innerHeight;
     canvas.width = Math.round(canvasW * dpr);
     canvas.height = Math.round(canvasH * dpr);
     canvas.style.width = `${canvasW}px`;
     canvas.style.height = `${canvasH}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    baseRadius = Math.min(canvasW, canvasH) * 0.365;
-    baseRadius = Math.max(150, Math.min(baseRadius, 360));
+    baseRadius = Math.max(150, Math.min(Math.min(canvasW, canvasH) * 0.37, 365));
   }
 
   function renderGlobe(now) {
     ctx.clearRect(0, 0, canvasW, canvasH);
 
-    // 1. Twinkling starfield
+    // 1. Parallax Starfield
+    const parX = (state.rotation[0] / 360) * 90;
+    const parY = (state.rotation[1] / 180) * 45;
     for (const s of state.stars) {
-      const alpha = s.baseAlpha + Math.sin(now * s.speed + s.phase) * 0.2;
-      ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0.08, alpha).toFixed(2)})`;
+      const alpha = s.baseAlpha + Math.sin(now * s.speed + s.phase) * 0.22;
+      const sx = (((s.x * canvasW + parX * s.depth) % canvasW) + canvasW) % canvasW;
+      const sy = (((s.y * canvasH + parY * s.depth) % canvasH) + canvasH) % canvasH;
+      ctx.fillStyle = s.warm
+        ? `rgba(254, 240, 138, ${Math.max(0.08, alpha).toFixed(2)})`
+        : `rgba(226, 232, 240, ${Math.max(0.08, alpha).toFixed(2)})`;
       ctx.beginPath();
-      ctx.arc(s.x * canvasW, s.y * canvasH, s.r, 0, Math.PI * 2);
+      ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // Occasional deep-space shooting stars
+    maybeSpawnMeteor();
+    for (let i = state.meteors.length - 1; i >= 0; i--) {
+      const m = state.meteors[i];
+      m.x += m.vx; m.y += m.vy; m.life -= 0.025;
+      if (m.life <= 0) { state.meteors.splice(i, 1); continue; }
+      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+      grad.addColorStop(0, `rgba(255, 253, 230, ${m.life})`);
+      grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+      ctx.stroke();
     }
 
     const cx = canvasW / 2;
     const cy = canvasH / 2 + 8;
     const radius = baseRadius * state.scaleFactor;
 
-    globeProjection
-      .translate([cx, cy])
-      .scale(radius)
-      .rotate(state.rotation);
+    globeProjection.translate([cx, cy]).scale(radius).rotate(state.rotation);
 
-    // 2. Outer atmosphere halo
-    const halo = ctx.createRadialGradient(cx, cy, radius * 0.92, cx, cy, radius * 1.24);
-    halo.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
-    halo.addColorStop(0.5, 'rgba(59, 130, 246, 0.08)');
-    halo.addColorStop(1, 'rgba(5, 8, 22, 0)');
+    // 2. Cosmic Atmosphere Glow
+    const halo = ctx.createRadialGradient(cx, cy, radius * 0.90, cx, cy, radius * 1.28);
+    halo.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+    halo.addColorStop(0.45, 'rgba(99, 102, 241, 0.10)');
+    halo.addColorStop(1, 'rgba(4, 7, 20, 0)');
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
+    ctx.arc(cx, cy, radius * 1.28, 0, Math.PI * 2);
     ctx.fill();
 
-    // 3. Ocean sphere
-    const oceanGrad = ctx.createRadialGradient(
-      cx - radius * 0.32,
-      cy - radius * 0.28,
-      radius * 0.08,
-      cx,
-      cy,
-      radius
-    );
-    oceanGrad.addColorStop(0, '#13274d');
-    oceanGrad.addColorStop(0.55, '#0b1834');
-    oceanGrad.addColorStop(1, '#060c1d');
-
+    // 3. Ocean Sphere
+    const oceanGrad = ctx.createRadialGradient(cx - radius * 0.34, cy - radius * 0.30, radius * 0.06, cx, cy, radius);
+    oceanGrad.addColorStop(0, '#163160');
+    oceanGrad.addColorStop(0.55, '#0b1836');
+    oceanGrad.addColorStop(1, '#050b1c');
     ctx.beginPath();
     globePath({ type: 'Sphere' });
     ctx.fillStyle = oceanGrad;
@@ -647,56 +798,142 @@
       ctx.save();
       ctx.beginPath();
       globePath(c.feature);
-
       if (lvl > 0) {
-        ctx.shadowColor = lvl === 3 ? 'rgba(253, 224, 71, 0.75)' : 'rgba(251, 191, 36, 0.45)';
+        ctx.shadowColor = lvl === 3 ? 'rgba(253, 224, 71, 0.80)' : 'rgba(251, 191, 36, 0.48)';
         ctx.shadowBlur = st.globeGlow;
       }
-
-      ctx.fillStyle = isHovered && lvl === 0 ? '#253558' : st.globeFill;
+      ctx.fillStyle = isHovered && lvl === 0 ? '#273a61' : st.globeFill;
       ctx.fill();
-
       ctx.shadowBlur = 0;
       ctx.strokeStyle = isHovered ? '#fef08a' : st.globeStroke;
-      ctx.lineWidth = isHovered ? 1.55 : lvl >= 2 ? 1.05 : 0.7;
+      ctx.lineWidth = isHovered ? 1.65 : lvl >= 2 ? 1.1 : 0.7;
       ctx.stroke();
       ctx.restore();
     }
 
-    // 6. Lit city starlight beacons visible from orbit
-    const centerGeo = [-state.rotation[0], -state.rotation[1]];
-    const pulse = 0.85 + 0.15 * Math.sin(now * 0.004);
+    // 6. Real-Time Solar Day/Night Terminator Overlay
+    if (state.solarMode) {
+      const dt = new Date();
+      const utcHours = dt.getUTCHours() + dt.getUTCMinutes() / 60;
+      const sunLng = (12 - utcHours) * 15;
+      const dayOfYear = Math.floor((dt - new Date(dt.getFullYear(), 0, 0)) / 86400000);
+      const sunLat = -23.44 * Math.cos((2 * Math.PI / 365) * (dayOfYear + 10));
+      const nightCircle = d3.geoCircle().center([sunLng + 180, -sunLat]).radius(90)();
 
+      ctx.save();
+      ctx.beginPath();
+      globePath({ type: 'Sphere' });
+      ctx.clip();
+      ctx.beginPath();
+      globePath(nightCircle);
+      ctx.fillStyle = 'rgba(2, 6, 20, 0.34)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.22)';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 7. 3D Elevated Glowing Great-Circle Flight Arcs
+    const centerGeo = [-state.rotation[0], -state.rotation[1]];
+    if (state.showFlightArcs && state.stats && state.stats.flightLegs.length) {
+      const legs = state.stats.flightLegs;
+      const maxLegs = state.cinemaActive ? Math.min(legs.length, state.cinemaIdx) : legs.length;
+      const flowT = (now * 0.00028) % 1;
+
+      for (let li = 0; li < maxLegs; li++) {
+        const leg = legs[li];
+        const interp = d3.geoInterpolate([leg.from.lng, leg.from.lat], [leg.to.lng, leg.to.lat]);
+        const distRad = d3.geoDistance([leg.from.lng, leg.from.lat], [leg.to.lng, leg.to.lat]);
+        const peakLift = Math.min(0.32, 0.07 + distRad * 0.14);
+
+        const steps = 38;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.66)';
+        ctx.shadowColor = 'rgba(251, 191, 36, 0.85)';
+        ctx.shadowBlur = 9;
+        ctx.lineWidth = 1.65;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const coord = interp(u);
+          if (d3.geoDistance(coord, centerGeo) > Math.PI / 2 + 0.1) { started = false; continue; }
+          const alt = 1 + peakLift * Math.sin(Math.PI * u);
+          const p = d3.geoOrthographic().translate([cx, cy]).scale(radius * alt).rotate(state.rotation)(coord);
+          if (!p) { started = false; continue; }
+          if (!started) { ctx.moveTo(p[0], p[1]); started = true; }
+          else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+
+        // Gliding golden comet spark along arc
+        const sparkU = (flowT + li * 0.23) % 1;
+        const sc = interp(sparkU);
+        if (d3.geoDistance(sc, centerGeo) <= Math.PI / 2 + 0.06) {
+          const alt = 1 + peakLift * Math.sin(Math.PI * sparkU);
+          const sp = d3.geoOrthographic().translate([cx, cy]).scale(radius * alt).rotate(state.rotation)(sc);
+          if (sp) {
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = '#fef08a';
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            ctx.arc(sp[0], sp[1], 2.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+    }
+
+    // 8. Lit City Golden Beacons Visible from Orbit
+    const pulse = 0.84 + 0.16 * Math.sin(now * 0.0045);
     for (const mem of state.memories.values()) {
       if (!mem.visited || !Number.isFinite(mem.lng) || !Number.isFinite(mem.lat)) continue;
-      if (d3.geoDistance([mem.lng, mem.lat], centerGeo) > Math.PI / 2 - 0.03) continue;
+      if (d3.geoDistance([mem.lng, mem.lat], centerGeo) > Math.PI / 2 - 0.02) continue;
       const pt = globeProjection([mem.lng, mem.lat]);
       if (!pt) continue;
 
-      const g = ctx.createRadialGradient(pt[0], pt[1], 0.5, pt[0], pt[1], 8.5 * pulse);
-      g.addColorStop(0, 'rgba(255, 251, 210, 1)');
-      g.addColorStop(0.35, 'rgba(253, 224, 71, 0.72)');
+      const g = ctx.createRadialGradient(pt[0], pt[1], 0.5, pt[0], pt[1], 9.2 * pulse);
+      g.addColorStop(0, 'rgba(255, 253, 224, 1)');
+      g.addColorStop(0.35, 'rgba(253, 224, 71, 0.78)');
       g.addColorStop(1, 'rgba(251, 191, 36, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(pt[0], pt[1], 8.5 * pulse, 0, Math.PI * 2);
+      ctx.arc(pt[0], pt[1], 9.2 * pulse, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(pt[0], pt[1], 1.85, 0, Math.PI * 2);
+      ctx.arc(pt[0], pt[1], 2.0, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // 7. Rim highlight
+    // 9. Crisp Glass Rim
     ctx.beginPath();
     globePath({ type: 'Sphere' });
-    ctx.strokeStyle = 'rgba(125, 211, 252, 0.34)';
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.38)';
+    ctx.lineWidth = 1.45;
     ctx.stroke();
   }
 
+  function updateSpectrumBars() {
+    const el = document.getElementById('mp-spectrum');
+    if (!el || document.getElementById('mini-player').classList.contains('hidden')) return;
+    const bars = player.getSpectrumBars(6);
+    if (el.children.length !== bars.length) {
+      el.innerHTML = bars.map(() => `<span class="w-[3px] rounded-full bg-amber-300/90 transition-all duration-75" style="height:3px"></span>`).join('');
+    }
+    bars.forEach((v, i) => {
+      el.children[i].style.height = `${Math.round(3 + v * 10)}px`;
+    });
+  }
+
   function animateLoop(now) {
+    renderFxParticles();
+    updateSpectrumBars();
+
     if (state.view === 'globe') {
       if (state.flyAnim) {
         const anim = state.flyAnim;
@@ -710,7 +947,7 @@
           state.flyAnim = null;
           if (cb) cb();
         }
-      } else if (!state.isDragging) {
+      } else if (!state.isDragging && !state.cinemaActive) {
         if (Math.abs(state.velocity[0]) > 0.01 || Math.abs(state.velocity[1]) > 0.01) {
           state.rotation[0] += state.velocity[0];
           state.rotation[1] = Math.max(-68, Math.min(68, state.rotation[1] + state.velocity[1]));
@@ -729,11 +966,8 @@
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
     const y = clientY - rect.top;
-    const cx = canvasW / 2;
-    const cy = canvasH / 2 + 8;
-    const radius = baseRadius * state.scaleFactor;
-    if (Math.hypot(x - cx, y - cy) > radius) return null;
-
+    const cx = canvasW / 2, cy = canvasH / 2 + 8;
+    if (Math.hypot(x - cx, y - cy) > baseRadius * state.scaleFactor) return null;
     const coords = globeProjection.invert([x, y]);
     if (!coords || !Number.isFinite(coords[0])) return null;
     for (const c of state.countries) {
@@ -744,29 +978,38 @@
 
   function updateGlobeTooltip(country, x, y) {
     const tt = document.getElementById('globe-tooltip');
-    if (!country || state.isDragging || state.view !== 'globe') {
+    if (!country || state.isDragging || state.view !== 'globe' || state.cinemaActive || state.zenMode) {
       tt.classList.add('hidden');
       return;
     }
-    const litCount = getCountryMemories(country.id).length;
+    const mems = getCountryMemories(country.id);
+    const litCount = mems.length;
     const lvl = getBrightnessLevel(litCount);
     const st = LEVEL_STYLES[lvl];
+
+    // Show Polaroid photo preview right on the globe tooltip if this country has photos!
+    const photoWrap = document.getElementById('tt-photo-wrap');
+    const memWithPhoto = mems.find((m) => state.coverThumbCache.get(m.cityKey));
+    if (memWithPhoto) {
+      document.getElementById('tt-photo').src = state.coverThumbCache.get(memWithPhoto.cityKey);
+      const songStr = memWithPhoto.song ? ` · ♫ ${formatSongLabel(memWithPhoto.song)}` : '';
+      document.getElementById('tt-photo-label').textContent = `${cityLabel(memWithPhoto)}${songStr}`;
+      photoWrap.classList.remove('hidden');
+    } else {
+      photoWrap.classList.add('hidden');
+    }
 
     document.getElementById('tt-name').textContent = countryLabel(country);
     const badge = document.getElementById('tt-badge');
     badge.textContent = I18N[state.lang].lvlShort[lvl];
-    badge.className = `text-xs px-2 py-0.5 rounded-full font-semibold ${st.badgeCls}`;
+    badge.className = `text-xs px-2 py-0.5 rounded-full font-semibold shrink-0 ${st.badgeCls}`;
     document.getElementById('tt-sub').textContent =
-      litCount === 0
-        ? t('ttUnexplored')
-        : litCount < 3
-        ? t('ttProgress', 3 - litCount)
-        : t('ttMax', litCount);
+      litCount === 0 ? t('ttUnexplored') : litCount < 3 ? t('ttProgress', 3 - litCount) : t('ttMax', litCount);
 
     tt.classList.remove('hidden');
     const pad = 16;
-    const tw = tt.offsetWidth || 200;
-    const th = tt.offsetHeight || 70;
+    const tw = tt.offsetWidth || 228;
+    const th = tt.offsetHeight || 160;
     const left = x + pad + tw > window.innerWidth ? x - tw - pad : x + pad;
     const top = y + pad + th > window.innerHeight ? y - th - pad : y + pad;
     tt.style.left = `${Math.max(8, left)}px`;
@@ -775,7 +1018,7 @@
 
   function bindGlobeEvents() {
     canvas.addEventListener('pointerdown', (e) => {
-      if (state.view !== 'globe') return;
+      if (state.view !== 'globe' || state.cinemaActive) return;
       state.flyAnim = null;
       state.isDragging = true;
       state.dragMoved = 0;
@@ -786,7 +1029,7 @@
     });
 
     canvas.addEventListener('pointermove', (e) => {
-      if (state.view !== 'globe') return;
+      if (state.view !== 'globe' || state.cinemaActive) return;
       if (state.isDragging && state.dragStart) {
         const dx = e.clientX - state.dragStart.x;
         const dy = e.clientY - state.dragStart.y;
@@ -810,7 +1053,7 @@
       const moved = state.dragMoved;
       state.isDragging = false;
       state.dragStart = null;
-      if (moved < 6) {
+      if (moved < 6 && !state.zenMode) {
         const hit = pickCountryAt(e.clientX, e.clientY);
         if (hit) flyToCountry(hit, true);
       }
@@ -819,78 +1062,440 @@
     canvas.addEventListener('pointerup', endDrag);
     canvas.addEventListener('pointercancel', endDrag);
     canvas.addEventListener('pointerleave', () => {
-      if (!state.isDragging) {
-        state.hoveredCountry = null;
-        updateGlobeTooltip(null, 0, 0);
-      }
+      if (!state.isDragging) { state.hoveredCountry = null; updateGlobeTooltip(null, 0, 0); }
     });
-
-    canvas.addEventListener(
-      'wheel',
-      (e) => {
-        if (state.view !== 'globe') return;
-        e.preventDefault();
-        state.flyAnim = null;
-        const factor = e.deltaY < 0 ? 1.09 : 0.92;
-        state.scaleFactor = Math.max(0.65, Math.min(2.6, state.scaleFactor * factor));
-      },
-      { passive: false }
-    );
+    canvas.addEventListener('wheel', (e) => {
+      if (state.view !== 'globe' || state.cinemaActive) return;
+      e.preventDefault();
+      state.flyAnim = null;
+      state.scaleFactor = Math.max(0.65, Math.min(2.6, state.scaleFactor * (e.deltaY < 0 ? 1.09 : 0.92)));
+    }, { passive: false });
   }
 
-  function flyToCountry(country, openAfter = true) {
-    state.hoveredCountry = null;
-    updateGlobeTooltip(null, 0, 0);
-
-    const targetLng = -country.center[0];
-    const targetLat = Math.max(-62, Math.min(62, -country.center[1]));
+  function flyToCoords(lng, lat, targetScale, duration, onDone, extraSpins = 0) {
+    const targetLng = -lng;
+    const targetLat = Math.max(-62, Math.min(62, -lat));
     let curLng = ((state.rotation[0] % 360) + 540) % 360 - 180;
     let dLng = targetLng - curLng;
     if (dLng > 180) dLng -= 360;
     if (dLng < -180) dLng += 360;
+    dLng += extraSpins * 360;
 
     state.rotation[0] = curLng;
     state.velocity = [0, 0];
     state.flyAnim = {
       start: performance.now(),
-      duration: 520,
+      duration,
       fromRot: [curLng, state.rotation[1]],
       toRot: [curLng + dLng, targetLat],
       dLng,
       fromScale: state.scaleFactor,
-      toScale: openAfter ? Math.min(2.1, Math.max(state.scaleFactor, 1.48)) : 1.05,
-      onDone: openAfter ? () => enterCountryView(country) : null,
+      toScale: targetScale,
+      onDone,
     };
   }
 
-  function updateAutoSpinUI() {
-    const btn = document.getElementById('btn-autospin');
-    if (!btn) return;
-    btn.className = state.autoSpin
-      ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-amber-300 bg-amber-400/15 transition'
-      : 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition';
-    btn.textContent = state.autoSpin ? t('autoSpinOn') : t('autoSpinOff');
+  function flyToCountry(country, openAfter = true) {
+    state.hoveredCountry = null;
+    updateGlobeTooltip(null, 0, 0);
+    closeFateCard();
+    const scale = openAfter ? Math.min(2.1, Math.max(state.scaleFactor, 1.48)) : 1.08;
+    flyToCoords(country.center[0], country.center[1], scale, 520, openAfter ? () => enterCountryView(country) : null);
   }
 
-  window.toggleAutoSpin = function () {
-    state.autoSpin = !state.autoSpin;
-    updateAutoSpinUI();
-  };
+  function updateControlButtonsUI() {
+    const spinBtn = document.getElementById('btn-autospin');
+    if (spinBtn) {
+      spinBtn.className = state.autoSpin
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-amber-300 bg-amber-400/15 transition'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition';
+      spinBtn.textContent = state.autoSpin ? t('autoSpinOn') : t('autoSpinOff');
+    }
+    const arcsBtn = document.getElementById('btn-arcs');
+    if (arcsBtn) {
+      arcsBtn.className = state.showFlightArcs
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-amber-300 bg-amber-400/15 transition'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition';
+      arcsBtn.textContent = state.showFlightArcs ? t('arcsOn') : t('arcsOff');
+    }
+    const solarBtn = document.getElementById('btn-solar');
+    if (solarBtn) {
+      solarBtn.className = state.solarMode
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-sky-300 bg-sky-400/15 transition'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition';
+      solarBtn.textContent = state.solarMode ? t('solarOn') : t('solarOff');
+    }
+  }
 
-  window.zoomGlobe = function (mult) {
-    state.flyAnim = null;
-    state.scaleFactor = Math.max(0.65, Math.min(2.6, state.scaleFactor * mult));
-  };
+  window.toggleAutoSpin = function () { state.autoSpin = !state.autoSpin; updateControlButtonsUI(); };
+  window.toggleFlightArcs = function () { state.showFlightArcs = !state.showFlightArcs; updateControlButtonsUI(); };
+  window.toggleSolarMode = function () { state.solarMode = !state.solarMode; updateControlButtonsUI(); };
+  window.zoomGlobe = function (m) { state.flyAnim = null; state.scaleFactor = Math.max(0.65, Math.min(2.6, state.scaleFactor * m)); };
+  window.resetGlobeView = function () { state.flyAnim = null; state.scaleFactor = 1.0; state.rotation = [-105, -24, 0]; state.velocity = [0, 0]; };
 
-  window.resetGlobeView = function () {
-    state.flyAnim = null;
-    state.scaleFactor = 1.0;
-    state.rotation = [-105, -24, 0];
-    state.velocity = [0, 0];
+  window.toggleZenMode = function (force) {
+    state.zenMode = typeof force === 'boolean' ? force : !state.zenMode;
+    document.body.classList.toggle('zen-mode', state.zenMode);
+    document.getElementById('btn-exit-zen').classList.toggle('hidden', !state.zenMode);
+    if (state.zenMode) {
+      updateGlobeTooltip(null, 0, 0);
+      closeFateCard();
+      showToast(t('zenEnteredToast'), 2600);
+    }
   };
 
   // ---------------------------------------------------------------------------
-  // 7. COUNTRY SEARCH BAR
+  // 8. FATE GLOBE ROULETTE (🎲 随机抽下一站)
+  // ---------------------------------------------------------------------------
+  window.spinFateGlobe = function () {
+    if (state.view !== 'globe') exitCountryView();
+    const unlit = state.countries.filter((c) => c.id !== '010' && c.id !== '260' && getCountryMemories(c.id).length === 0);
+    if (!unlit.length) { showToast(t('toastAllExplored')); return; }
+    // Prefer popular destinations 65% of the time so spins feel inspiring!
+    const popular = unlit.filter((c) => window.COUNTRY_CITIES[c.id]);
+    const pool = popular.length && Math.random() < 0.7 ? popular : unlit;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+
+    state.fateCountry = pick;
+    closeFateCard();
+    flyToCoords(pick.center[0], pick.center[1], 1.24, 1550, () => {
+      spawnStardustBurst(canvasW / 2, canvasH / 2, false);
+      document.getElementById('fate-country-name').textContent = countryLabel(pick);
+      document.getElementById('fate-coord').textContent =
+        `${countrySubLabel(pick)} · ${window.ShareStudio.formatCoord(pick.center[1], pick.center[0])}`;
+      document.getElementById('fate-card').classList.remove('hidden');
+    }, 1);
+  };
+
+  window.closeFateCard = function () {
+    document.getElementById('fate-card').classList.add('hidden');
+  };
+
+  window.enterFateCountry = function () {
+    if (!state.fateCountry) return;
+    const target = state.fateCountry;
+    closeFateCard();
+    flyToCountry(target, true);
+  };
+
+  // ---------------------------------------------------------------------------
+  // 9. LIVE CINEMATIC TRAVEL MOVIE CRUISE (🎬 全屏放映旅行电影)
+  // ---------------------------------------------------------------------------
+  window.startCinematicCruise = function () {
+    const stops = state.stats ? state.stats.orderedCities : [];
+    if (!stops.length) {
+      showToast(t('toastNeedCityMovie'), 3600);
+      return;
+    }
+    if (state.view !== 'globe') exitCountryView();
+    closeFateCard();
+    state.cinemaActive = true;
+    state.cinemaStops = stops;
+    state.cinemaIdx = 0;
+    state.showFlightArcs = true;
+    updateControlButtonsUI();
+
+    document.body.classList.add('cinema-active');
+    document.getElementById('cinema-overlay').classList.remove('hidden');
+    runCinemaStop(0);
+  };
+
+  function runCinemaStop(idx) {
+    if (!state.cinemaActive) return;
+    const stops = state.cinemaStops;
+    if (idx >= stops.length) {
+      // Loop smoothly from the beginning after a brief panoramic spin
+      state.cinemaIdx = stops.length;
+      state.cinemaTimer = setTimeout(() => {
+        if (state.cinemaActive) runCinemaStop(0);
+      }, 2600);
+      return;
+    }
+    state.cinemaIdx = idx;
+    const mem = stops[idx];
+    const country = state.countryById.get(mem.countryId);
+
+    document.getElementById('cinema-progress-label').textContent =
+      `STARLIGHT CINEMA  ·  ${idx + 1} / ${stops.length}`;
+
+    // Fly globe smoothly to this stop
+    flyToCoords(mem.lng, mem.lat, 1.38, 1100, () => {
+      if (!state.cinemaActive) return;
+      spawnStardustBurst(canvasW / 2, canvasH / 2, false);
+    });
+
+    // Update Polaroid cinema card
+    const photoSrc = state.coverThumbCache.get(mem.cityKey);
+    const photoWrap = document.getElementById('cinema-photo-wrap');
+    if (photoSrc) {
+      document.getElementById('cinema-photo').src = photoSrc;
+      photoWrap.classList.remove('hidden');
+    } else {
+      photoWrap.classList.add('hidden');
+    }
+
+    const legBadge = document.getElementById('cinema-leg-badge');
+    if (idx > 0 && state.stats.flightLegs[idx - 1]) {
+      legBadge.textContent = `✈️ +${state.stats.flightLegs[idx - 1].km.toLocaleString()} km`;
+      legBadge.classList.remove('hidden');
+    } else {
+      legBadge.classList.add('hidden');
+    }
+
+    document.getElementById('cinema-city').textContent = cityLabel(mem);
+    document.getElementById('cinema-date').textContent = mem.travelDate || '';
+    document.getElementById('cinema-country-coord').textContent =
+      `${country ? countryLabel(country) : ''} · ${window.ShareStudio.formatCoord(mem.lat, mem.lng)}`;
+    document.getElementById('cinema-note').textContent = mem.moodNote ? `“${mem.moodNote}”` : '';
+    document.getElementById('cinema-song').textContent = mem.song ? `♫ ${formatSongLabel(mem.song)}` : '';
+
+    // Auto-switch soundtrack to this city's mood song!
+    if (mem.song && country) {
+      playCitySong(country, { ...mem, name: mem.cityName, en: mem.cityNameEn }, mem.song);
+    }
+
+    state.cinemaTimer = setTimeout(() => {
+      if (state.cinemaActive) runCinemaStop(idx + 1);
+    }, 4400);
+  }
+
+  window.stopCinematicCruise = function () {
+    state.cinemaActive = false;
+    if (state.cinemaTimer) { clearTimeout(state.cinemaTimer); state.cinemaTimer = null; }
+    document.body.classList.remove('cinema-active');
+    document.getElementById('cinema-overlay').classList.add('hidden');
+    state.scaleFactor = 1.0;
+  };
+
+  window.openShareStudioAndRecord = function () {
+    stopCinematicCruise();
+    openShareStudio('orbit');
+    setTimeout(() => exportTravelVideo(), 280);
+  };
+
+  // ---------------------------------------------------------------------------
+  // 10. SHARE STUDIO (✨ 炫耀工坊 — 3 HD POSTERS + COPY + 9:16 VIDEO)
+  // ---------------------------------------------------------------------------
+  window.openShareStudio = function (initialTemplate = 'orbit', targetCityKey = null) {
+    state.shareTemplate = initialTemplate;
+    document.getElementById('share-name-input').value = state.travelerName;
+    document.getElementById('share-sig-input').value = state.signature;
+
+    // Populate city dropdown for Boarding Pass template
+    const sel = document.getElementById('share-city-select');
+    const ordered = state.stats ? state.stats.orderedCities : [];
+    sel.innerHTML = ordered.length
+      ? ordered.map((m) => {
+          const c = state.countryById.get(m.countryId);
+          return `<option value="${escHtml(m.cityKey)}">${escHtml(cityLabel(m))} · ${escHtml(countryLabel(c))}</option>`;
+        }).join('')
+      : `<option value="">${state.lang === 'en' ? 'No lit cities yet' : '暂未点亮城市'}</option>`;
+
+    if (targetCityKey && ordered.some((m) => m.cityKey === targetCityKey)) {
+      sel.value = targetCityKey;
+      state.shareCityKey = targetCityKey;
+    } else if (ordered.length) {
+      sel.value = ordered[ordered.length - 1].cityKey;
+      state.shareCityKey = sel.value;
+    }
+
+    document.getElementById('share-modal').classList.remove('hidden');
+    setShareTemplate(initialTemplate);
+  };
+
+  window.closeShareStudio = function () {
+    if (state.isRecordingVideo) return;
+    document.getElementById('share-modal').classList.add('hidden');
+  };
+
+  window.setShareTemplate = function (tpl) {
+    state.shareTemplate = tpl;
+    ['orbit', 'boarding', 'polaroid'].forEach((k) => {
+      const btn = document.getElementById(`tpl-${k}`);
+      const active = k === tpl;
+      btn.className = active
+        ? 'p-2.5 rounded-xl border border-amber-400 bg-amber-400/20 text-amber-100 text-left transition space-y-1 shadow-lg shadow-amber-500/15'
+        : 'p-2.5 rounded-xl border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-slate-500 text-left transition space-y-1';
+    });
+    document.getElementById('share-city-select-wrap').classList.toggle('hidden', tpl !== 'boarding');
+    refreshSharePoster();
+  };
+
+  window.refreshSharePoster = async function () {
+    state.travelerName = document.getElementById('share-name-input').value.trim();
+    state.signature = document.getElementById('share-sig-input').value.trim();
+    saveProfile({ name: state.travelerName, signature: state.signature });
+
+    const sel = document.getElementById('share-city-select');
+    const chosenKey = sel ? sel.value : null;
+    const targetMemory = chosenKey ? state.memories.get(chosenKey) : null;
+    const targetCountry = targetMemory ? state.countryById.get(targetMemory.countryId) : null;
+
+    // Fetch full-res photo for Boarding Pass hero
+    let heroPhotoUrl = null;
+    if (targetMemory && targetMemory.photos && targetMemory.photos.length) {
+      const rec = await store.getBlob(targetMemory.photos[0].id);
+      if (rec) heroPhotoUrl = rec.dataUrl || rec.thumbUrl;
+    }
+
+    const posterCanvas = document.getElementById('share-preview-canvas');
+    await window.ShareStudio.renderPosterCanvas(posterCanvas, {
+      template: state.shareTemplate,
+      stats: state.stats,
+      lang: state.lang,
+      travelerName: state.travelerName,
+      signature: state.signature,
+      countries: state.countries,
+      memoriesMap: state.memories,
+      rotation: [...state.rotation],
+      solarMode: state.solarMode,
+      getLevel: getBrightnessLevel,
+      levelStyles: LEVEL_STYLES,
+      thumbMap: state.coverThumbCache,
+      targetMemory,
+      country: targetCountry,
+      photoDataUrl: heroPhotoUrl,
+      formatSong: formatSongLabel,
+    });
+  };
+
+  window.downloadPosterPng = function () {
+    const posterCanvas = document.getElementById('share-preview-canvas');
+    const a = document.createElement('a');
+    a.href = posterCanvas.toDataURL('image/png');
+    a.download = `星辰旅图_${state.shareTemplate}_${new Date().toISOString().slice(0, 10)}.png`;
+    a.click();
+    showToast(t('toastPosterSaved'));
+  };
+
+  window.copyPosterToClipboard = async function () {
+    const posterCanvas = document.getElementById('share-preview-canvas');
+    try {
+      const blob = await new Promise((res) => posterCanvas.toBlob(res, 'image/png'));
+      if (navigator.clipboard && window.ClipboardItem && blob) {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast(t('toastCopiedPoster'), 3800);
+        return;
+      }
+      throw new Error('clipboard unsupported');
+    } catch (_) {
+      downloadPosterPng();
+      showToast(t('toastCopyFallback'), 3600);
+    }
+  };
+
+  window.exportTravelVideo = async function () {
+    if (state.isRecordingVideo) return;
+    if (!state.stats || !state.stats.orderedCities.length) {
+      showToast(t('toastNeedCityMovie'), 3600);
+      return;
+    }
+    state.isRecordingVideo = true;
+    const btn = document.getElementById('btn-record-video');
+    const wrap = document.getElementById('video-progress-wrap');
+    const bar = document.getElementById('video-progress-bar');
+    const pctEl = document.getElementById('video-progress-pct');
+
+    btn.disabled = true;
+    btn.classList.add('opacity-50', 'cursor-not-allowed');
+    wrap.classList.remove('hidden');
+
+    try {
+      const { blob, ext } = await window.ShareStudio.recordTravelMovieVideo({
+        stats: state.stats,
+        lang: state.lang,
+        travelerName: state.travelerName,
+        signature: state.signature,
+        countries: state.countries,
+        memoriesMap: state.memories,
+        solarMode: state.solarMode,
+        getLevel: getBrightnessLevel,
+        levelStyles: LEVEL_STYLES,
+        thumbMap: state.coverThumbCache,
+        formatSong: formatSongLabel,
+        player,
+        onProgress: (p) => {
+          bar.style.width = `${p}%`;
+          pctEl.textContent = `${p}%`;
+        },
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `星辰旅图_炫耀大片_${new Date().toISOString().slice(0, 10)}.${ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      spawnStardustBurst(window.innerWidth / 2, window.innerHeight / 2, true);
+      showToast(t('toastVideoDone'), 4500);
+    } catch (err) {
+      showToast(err.message || String(err), 4200);
+    } finally {
+      state.isRecordingVideo = false;
+      btn.disabled = false;
+      btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      wrap.classList.add('hidden');
+      bar.style.width = '0%';
+    }
+  };
+
+  window.shareCurrentCityBoarding = function () {
+    if (!state.editingCity) return;
+    const key = state.editingCity.cityKey;
+    closeCityModal();
+    openShareStudio('boarding', key);
+  };
+
+  // ---------------------------------------------------------------------------
+  // 11. DEMO JOURNEY LOADER / CLEANER (Never touches real user trips!)
+  // ---------------------------------------------------------------------------
+  window.loadDemoJourney = async function () {
+    const specs = window.getDemoJourneySpecs();
+    for (const sp of specs) {
+      const cityKey = makeCityKey(sp.countryId, sp.cityId);
+      if (state.memories.has(cityKey)) continue; // Don't overwrite user's real memory!
+      const photoId = `demo_photo_${sp.cityId}`;
+      const { dataUrl, thumbUrl } = window.makeScenicCardDataUrl(sp.art);
+      await store.saveBlob(photoId, { kind: 'photo', dataUrl, thumbUrl });
+      const mem = {
+        cityKey,
+        countryId: sp.countryId,
+        cityId: sp.cityId,
+        cityName: sp.name,
+        cityNameEn: sp.en,
+        lng: sp.lng,
+        lat: sp.lat,
+        isCustom: false,
+        isDemo: true,
+        visited: true,
+        travelDate: sp.travelDate,
+        moodNote: sp.moodNote,
+        song: sp.song,
+        photos: [{ id: photoId, caption: sp.caption }],
+        updatedAt: Date.now(),
+      };
+      await store.saveMemory(mem);
+    }
+    await reloadStoreCache();
+    spawnStardustBurst(canvasW / 2, canvasH / 2, true);
+    showToast(t('toastDemoLoaded'), 4200);
+  };
+
+  window.clearDemoJourney = async function () {
+    let removed = 0;
+    for (const [k, mem] of [...state.memories.entries()]) {
+      if (mem.isDemo) {
+        await store.deleteMemory(k);
+        state.memories.delete(k);
+        removed++;
+      }
+    }
+    await reloadStoreCache();
+    closeBackupModal();
+    showToast(removed ? t('toastDemoCleared') : (state.lang === 'en' ? 'No demo data found.' : '当前没有示范数据'));
+  };
+
+  // ---------------------------------------------------------------------------
+  // 12. COUNTRY SEARCH BAR
   // ---------------------------------------------------------------------------
   function initSearch() {
     const input = document.getElementById('country-search');
@@ -900,21 +1505,15 @@
     const renderMatches = () => {
       const q = input.value.trim().toLowerCase();
       clearBtn.classList.toggle('hidden', !q);
-      if (!q) {
-        dd.classList.add('hidden');
-        return;
-      }
+      if (!q) { dd.classList.add('hidden'); return; }
       const matches = state.countries
         .filter((c) => c.nameZh.toLowerCase().includes(q) || c.nameEn.toLowerCase().includes(q))
         .slice(0, 12);
 
-      if (!matches.length) {
-        dd.innerHTML = `<div class="px-3.5 py-3 text-xs text-slate-400">${escHtml(t('noCountryMatch'))}</div>`;
-      } else {
-        dd.innerHTML = matches
-          .map((c) => {
-            const cnt = getCountryMemories(c.id).length;
-            const lvl = getBrightnessLevel(cnt);
+      dd.innerHTML = !matches.length
+        ? `<div class="px-3.5 py-3 text-xs text-slate-400">${escHtml(t('noCountryMatch'))}</div>`
+        : matches.map((c) => {
+            const lvl = getBrightnessLevel(getCountryMemories(c.id).length);
             const st = LEVEL_STYLES[lvl];
             return `
               <button data-cid="${escHtml(c.id)}" class="search-item w-full text-left px-3.5 py-2.5 hover:bg-amber-400/15 border-b border-slate-700/40 last:border-b-0 flex items-center justify-between gap-2 transition">
@@ -924,31 +1523,23 @@
                 </div>
                 <span class="text-xs px-2 py-0.5 rounded-full shrink-0 ${st.badgeCls}">${escHtml(I18N[state.lang].lvlShort[lvl])}</span>
               </button>`;
-          })
-          .join('');
-      }
+          }).join('');
       dd.classList.remove('hidden');
     };
 
     input.addEventListener('input', renderMatches);
     input.addEventListener('focus', renderMatches);
-
     dd.addEventListener('click', (e) => {
       const btn = e.target.closest('.search-item');
       if (!btn) return;
       const country = state.countryById.get(btn.dataset.cid);
       if (country) {
-        input.value = '';
-        clearBtn.classList.add('hidden');
-        dd.classList.add('hidden');
+        input.value = ''; clearBtn.classList.add('hidden'); dd.classList.add('hidden');
         flyToCountry(country, true);
       }
     });
-
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#country-search') && !e.target.closest('#search-dropdown')) {
-        dd.classList.add('hidden');
-      }
+      if (!e.target.closest('#country-search') && !e.target.closest('#search-dropdown')) dd.classList.add('hidden');
     });
   }
 
@@ -959,7 +1550,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 8. MAGNIFIED COUNTRY VIEW (SVG MAP + CITY PINS + SIDEBAR)
+  // 13. MAGNIFIED COUNTRY VIEW (SVG MAP + CITY PINS + SIDEBAR)
   // ---------------------------------------------------------------------------
   function enterCountryView(country) {
     state.activeCountry = country;
@@ -969,10 +1560,8 @@
 
     document.getElementById('globe-view').classList.add('view-hidden');
     document.getElementById('country-view').classList.remove('country-view-hidden');
-
     document.getElementById('cv-title').textContent = countryLabel(country);
     document.getElementById('cv-en').textContent = countrySubLabel(country);
-
     renderCountryView();
   }
 
@@ -987,20 +1576,7 @@
     document.getElementById('globe-view').classList.remove('view-hidden');
 
     if (prevCountry) {
-      const targetLng = -prevCountry.center[0];
-      const targetLat = Math.max(-62, Math.min(62, -prevCountry.center[1]));
-      state.rotation[0] = targetLng;
-      state.rotation[1] = targetLat;
-      state.flyAnim = {
-        start: performance.now(),
-        duration: 460,
-        fromRot: [targetLng, targetLat],
-        toRot: [targetLng, targetLat],
-        dLng: 0,
-        fromScale: Math.max(state.scaleFactor, 1.4),
-        toScale: 1.0,
-        onDone: null,
-      };
+      flyToCoords(prevCountry.center[0], prevCountry.center[1], 1.0, 460, null);
     }
   };
 
@@ -1008,29 +1584,14 @@
     const litCount = getCountryMemories(country.id).length;
     const lvl = getBrightnessLevel(litCount);
     const st = LEVEL_STYLES[lvl];
-
-    const orbs = [1, 2, 3]
-      .map((step) => {
-        const on = litCount >= step;
-        return `<span class="inline-block w-2.5 h-2.5 rounded-full transition ${
-          on
-            ? step === 3
-              ? 'bg-yellow-300 shadow-[0_0_8px_rgba(253,224,71,0.95)]'
-              : 'bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.8)]'
-            : 'bg-slate-700 border border-slate-600'
-        }"></span>`;
-      })
-      .join('');
-
-    const hintText =
-      litCount === 0
-        ? t('cvHint0')
-        : litCount === 1
-        ? t('cvHint1')
-        : litCount === 2
-        ? t('cvHint2')
-        : t('cvHint3', litCount);
-
+    const orbs = [1, 2, 3].map((step) => {
+      const on = litCount >= step;
+      return `<span class="inline-block w-2.5 h-2.5 rounded-full transition ${
+        on ? (step === 3 ? 'bg-yellow-300 shadow-[0_0_8px_rgba(253,224,71,0.95)]' : 'bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.8)]')
+           : 'bg-slate-700 border border-slate-600'
+      }"></span>`;
+    }).join('');
+    const hintText = litCount === 0 ? t('cvHint0') : litCount === 1 ? t('cvHint1') : litCount === 2 ? t('cvHint2') : t('cvHint3', litCount);
     document.getElementById('cv-level-bar').innerHTML = `
       <div class="flex items-center gap-1">${orbs}</div>
       <span class="px-2 py-0.5 rounded-full text-xs ${st.badgeCls}">${escHtml(I18N[state.lang].lvlLabel[lvl])}</span>
@@ -1041,7 +1602,6 @@
   function renderCountryView() {
     const country = state.activeCountry;
     if (!country) return;
-
     renderCountryHeaderProgress(country);
     const cities = getCountryCities(country);
     renderCountryMapSvg(country, cities);
@@ -1053,82 +1613,58 @@
     const svg = document.getElementById('country-svg');
     const w = Math.max(320, wrap.clientWidth);
     const h = Math.max(320, wrap.clientHeight);
-
-    const litCount = getCountryMemories(country.id).length;
-    const lvl = getBrightnessLevel(litCount);
+    const lvl = getBrightnessLevel(getCountryMemories(country.id).length);
     const st = LEVEL_STYLES[lvl];
 
-    const focusCenter = country.center;
-    const padX = Math.max(44, w * 0.11);
-    const padY = Math.max(44, h * 0.12);
-
-    const proj = d3
-      .geoAzimuthalEqualArea()
-      .rotate([-focusCenter[0], -focusCenter[1]])
-      .fitExtent(
-        [
-          [padX, padY],
-          [w - padX, h - padY],
-        ],
-        country.mainlandFeature
-      );
-
+    const fc = country.center;
+    const padX = Math.max(44, w * 0.11), padY = Math.max(44, h * 0.12);
+    const proj = d3.geoAzimuthalEqualArea()
+      .rotate([-fc[0], -fc[1]])
+      .fitExtent([[padX, padY], [w - padX, h - padY]], country.mainlandFeature);
     state.countryProjection = proj;
-    const pathGen = d3.geoPath(proj);
-    const dPath = pathGen(country.mainlandFeature) || '';
+    const dPath = d3.geoPath(proj)(country.mainlandFeature) || '';
 
-    const cityPinsHtml = cities
-      .map((city) => {
-        const pt = proj([city.lng, city.lat]);
-        if (!pt || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) return '';
-        if (pt[0] < -20 || pt[0] > w + 20 || pt[1] < -20 || pt[1] > h + 20) return '';
+    const cityPinsHtml = cities.map((city) => {
+      const pt = proj([city.lng, city.lat]);
+      if (!pt || !Number.isFinite(pt[0]) || pt[0] < -20 || pt[0] > w + 20 || pt[1] < -20 || pt[1] > h + 20) return '';
+      const x = pt[0].toFixed(1), y = pt[1].toFixed(1);
+      const photoCount = city.memory ? (city.memory.photos || []).length : 0;
+      const hasSong = Boolean(city.memory && city.memory.song);
+      const label = cityLabel(city);
 
-        const x = pt[0].toFixed(1);
-        const y = pt[1].toFixed(1);
-        const photoCount = city.memory ? (city.memory.photos || []).length : 0;
-        const hasSong = Boolean(city.memory && city.memory.song);
-        const label = cityLabel(city);
-
-        if (city.visited) {
-          return `
-            <g class="city-pin-group" data-citykey="${escHtml(city.cityKey)}" transform="translate(${x}, ${y})">
-              <circle class="city-pulse-ring" r="10" fill="rgba(253, 224, 71, 0.32)" />
-              <circle r="11" fill="rgba(251, 191, 36, 0.22)" />
-              <circle r="5.8" fill="#fef08a" stroke="#ffffff" stroke-width="1.6" filter="url(#city-glow)" />
-              <text class="city-label" x="11" y="4" fill="#fef9c3" font-size="13" font-weight="700"
-                paint-order="stroke" stroke="#070d1f" stroke-width="3.5" stroke-linejoin="round">
-                ${escHtml(label)}${photoCount > 0 ? ` · 📷${photoCount}` : ''}${hasSong ? ' 🎵' : ''}
-              </text>
-            </g>`;
-        }
+      if (city.visited) {
         return `
           <g class="city-pin-group" data-citykey="${escHtml(city.cityKey)}" transform="translate(${x}, ${y})">
-            <circle r="11" fill="transparent" />
-            <circle r="4.5" fill="rgba(148, 163, 184, 0.45)" stroke="rgba(226, 232, 240, 0.85)" stroke-width="1.3" />
-            <text class="city-label" x="9" y="4" fill="#cbd5e1" font-size="12.5" font-weight="500"
-              paint-order="stroke" stroke="#070d1f" stroke-width="3.2" stroke-linejoin="round">
-              ${escHtml(label)}
+            <circle class="city-pulse-ring" r="10" fill="rgba(253, 224, 71, 0.32)" />
+            <circle r="11" fill="rgba(251, 191, 36, 0.22)" />
+            <circle r="5.8" fill="#fef08a" stroke="#ffffff" stroke-width="1.6" filter="url(#city-glow)" />
+            <text class="city-label" x="11" y="4" fill="#fef9c3" font-size="13" font-weight="700"
+              paint-order="stroke" stroke="#070d1f" stroke-width="3.5" stroke-linejoin="round">
+              ${escHtml(label)}${photoCount > 0 ? ` · 📷${photoCount}` : ''}${hasSong ? ' 🎵' : ''}
             </text>
           </g>`;
-      })
-      .join('');
+      }
+      return `
+        <g class="city-pin-group" data-citykey="${escHtml(city.cityKey)}" transform="translate(${x}, ${y})">
+          <circle r="11" fill="transparent" />
+          <circle r="4.5" fill="rgba(148, 163, 184, 0.45)" stroke="rgba(226, 232, 240, 0.85)" stroke-width="1.3" />
+          <text class="city-label" x="9" y="4" fill="#cbd5e1" font-size="12.5" font-weight="500"
+            paint-order="stroke" stroke="#070d1f" stroke-width="3.2" stroke-linejoin="round">
+            ${escHtml(label)}
+          </text>
+        </g>`;
+    }).join('');
 
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.innerHTML = `
       <defs>
         <filter id="country-glow" x="-25%" y="-25%" width="150%" height="150%">
           <feGaussianBlur stdDeviation="${lvl === 3 ? 11 : lvl === 2 ? 7 : lvl === 1 ? 4 : 2}" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <filter id="city-glow" x="-60%" y="-60%" width="220%" height="220%">
           <feGaussianBlur stdDeviation="3.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <radialGradient id="map-bg-halo" cx="50%" cy="50%" r="55%">
           <stop offset="0%" stop-color="${lvl > 0 ? 'rgba(251, 191, 36, 0.12)' : 'rgba(56, 189, 248, 0.08)'}" />
@@ -1136,59 +1672,40 @@
         </radialGradient>
       </defs>
       <rect width="${w}" height="${h}" fill="url(#map-bg-halo)" />
-      <path d="${dPath}"
-        fill="${st.mapFill}"
-        stroke="${st.mapStroke}"
-        stroke-width="${lvl >= 2 ? 2.2 : 1.5}"
-        stroke-linejoin="round"
-        filter="url(#country-glow)"
-      />
+      <path d="${dPath}" fill="${st.mapFill}" stroke="${st.mapStroke}" stroke-width="${lvl >= 2 ? 2.2 : 1.5}" stroke-linejoin="round" filter="url(#country-glow)" />
       <g id="svg-cities-layer">${cityPinsHtml}</g>
     `;
   }
 
   function renderCountrySidebar(country, cities) {
     const litCities = cities.filter((c) => c.visited);
-    const unlitCities = cities.filter((c) => !c.visited);
-    const sorted = [...litCities, ...unlitCities];
-
-    document.getElementById('cv-city-count').textContent =
-      t('cvCityCount', litCities.length, cities.length);
-
-    const listEl = document.getElementById('cv-city-list');
-    listEl.innerHTML = sorted
-      .map((city) => {
-        const mem = city.memory;
-        const photosCount = mem ? (mem.photos || []).length : 0;
-        const songLabel = mem && mem.song ? formatSongLabel(mem.song) : '';
-        return `
-          <button data-citykey="${escHtml(city.cityKey)}" class="sidebar-city-btn w-full text-left rounded-xl p-3 border transition flex items-center justify-between gap-2.5 ${
-            city.visited
-              ? 'bg-amber-400/12 border-amber-400/45 hover:bg-amber-400/20'
-              : 'bg-slate-900/55 border-slate-700/60 hover:border-amber-400/45 hover:bg-slate-800/70'
-          }">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0 ${
-                  city.visited ? 'bg-yellow-300 shadow-[0_0_8px_rgba(253,224,71,0.9)]' : 'bg-slate-600'
-                }"></span>
-                <span class="text-sm font-semibold ${city.visited ? 'text-amber-100' : 'text-slate-200'} truncate">${escHtml(cityLabel(city))}</span>
-                ${city.isCustom ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-700/80 text-slate-300 shrink-0">${escHtml(t('customTag'))}</span>` : ''}
-              </div>
-              <div class="text-xs text-slate-400 mt-1 truncate">
-                ${
-                  city.visited
-                    ? escHtml(t('sidebarLitMeta', photosCount, songLabel))
-                    : escHtml(t('sidebarUnlitMeta'))
-                }
-              </div>
+    const sorted = [...litCities, ...cities.filter((c) => !c.visited)];
+    document.getElementById('cv-city-count').textContent = t('cvCityCount', litCities.length, cities.length);
+    document.getElementById('cv-city-list').innerHTML = sorted.map((city) => {
+      const mem = city.memory;
+      const photosCount = mem ? (mem.photos || []).length : 0;
+      const songLabel = mem && mem.song ? formatSongLabel(mem.song) : '';
+      return `
+        <button data-citykey="${escHtml(city.cityKey)}" class="sidebar-city-btn w-full text-left rounded-xl p-3 border transition flex items-center justify-between gap-2.5 ${
+          city.visited
+            ? 'bg-amber-400/12 border-amber-400/45 hover:bg-amber-400/20'
+            : 'bg-slate-900/55 border-slate-700/60 hover:border-amber-400/45 hover:bg-slate-800/70'
+        }">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 ${city.visited ? 'bg-yellow-300 shadow-[0_0_8px_rgba(253,224,71,0.9)]' : 'bg-slate-600'}"></span>
+              <span class="text-sm font-semibold ${city.visited ? 'text-amber-100' : 'text-slate-200'} truncate">${escHtml(cityLabel(city))}</span>
+              ${city.isCustom ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-700/80 text-slate-300 shrink-0">${escHtml(t('customTag'))}</span>` : ''}
             </div>
-            <span class="text-xs ${city.visited ? 'text-amber-300 font-semibold' : 'text-slate-500'} shrink-0">
-              ${escHtml(city.visited ? t('viewArrow') : t('lightArrow'))}
-            </span>
-          </button>`;
-      })
-      .join('');
+            <div class="text-xs text-slate-400 mt-1 truncate">
+              ${city.visited ? escHtml(t('sidebarLitMeta', photosCount, songLabel)) : escHtml(t('sidebarUnlitMeta'))}
+            </div>
+          </div>
+          <span class="text-xs ${city.visited ? 'text-amber-300 font-semibold' : 'text-slate-500'} shrink-0">
+            ${escHtml(city.visited ? t('viewArrow') : t('lightArrow'))}
+          </span>
+        </button>`;
+    }).join('');
   }
 
   function formatSongLabel(song) {
@@ -1204,35 +1721,24 @@
     svg.addEventListener('click', (e) => {
       if (!state.activeCountry) return;
       const pin = e.target.closest('.city-pin-group');
-      if (pin && !state.addPinMode) {
-        openCityModalByKey(pin.dataset.citykey);
-        return;
-      }
+      if (pin && !state.addPinMode) { openCityModalByKey(pin.dataset.citykey); return; }
       if (state.addPinMode && state.countryProjection) {
         const rect = svg.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const coord = state.countryProjection.invert([x, y]);
-        if (coord && Number.isFinite(coord[0]) && Number.isFinite(coord[1])) {
-          openCustomCityModal(coord);
-        }
+        const coord = state.countryProjection.invert([e.clientX - rect.left, e.clientY - rect.top]);
+        if (coord && Number.isFinite(coord[0]) && Number.isFinite(coord[1])) openCustomCityModal(coord);
       }
     });
-
     document.getElementById('cv-city-list').addEventListener('click', (e) => {
       const btn = e.target.closest('.sidebar-city-btn');
-      if (!btn) return;
-      openCityModalByKey(btn.dataset.citykey);
+      if (btn) openCityModalByKey(btn.dataset.citykey);
     });
   }
 
-  // Custom City Pin-Drop Mode (exact map coordinates only)
   function updatePinModeUI() {
     const banner = document.getElementById('pin-mode-banner');
     const btn = document.getElementById('btn-pin-mode');
     const label = document.getElementById('btn-pin-mode-label');
     const svg = document.getElementById('country-svg');
-
     banner.classList.toggle('hidden', !state.addPinMode);
     if (state.addPinMode) {
       btn.className = 'px-3 py-2 rounded-xl border border-amber-400 bg-amber-400/20 text-xs font-bold text-amber-200 transition flex items-center gap-1.5';
@@ -1260,30 +1766,18 @@
     setTimeout(() => input.focus(), 50);
   }
 
-  window.closeCustomCityModal = function () {
-    document.getElementById('custom-city-modal').classList.add('hidden');
-  };
+  window.closeCustomCityModal = function () { document.getElementById('custom-city-modal').classList.add('hidden'); };
 
   window.confirmAddCustomCity = async function () {
     const name = document.getElementById('cc-name-input').value.trim();
-    if (!name) {
-      showToast(t('toastNeedCityName'));
-      return;
-    }
+    if (!name) { showToast(t('toastNeedCityName')); return; }
     const country = state.activeCountry;
     const cityId = uid('custom');
     const cityKey = makeCityKey(country.id, cityId);
     const cityObj = {
-      cityKey,
-      countryId: country.id,
-      cityId,
-      name,
-      en: '',
-      lng: state.pendingPinCoord[0],
-      lat: state.pendingPinCoord[1],
-      isCustom: true,
+      cityKey, countryId: country.id, cityId, name, en: '',
+      lng: state.pendingPinCoord[0], lat: state.pendingPinCoord[1], isCustom: true,
     };
-
     await store.saveCustomCity(cityObj);
     const arr = state.customCitiesByCountry.get(country.id) || [];
     arr.push(cityObj);
@@ -1296,7 +1790,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 9. CITY TRAVEL MEMORY STUDIO MODAL (PHOTOS + MOOD SONG + JOURNAL)
+  // 14. CITY TRAVEL MEMORY MODAL
   // ---------------------------------------------------------------------------
   function updateCityModalDynamicLabels(city) {
     const litPill = document.getElementById('cm-lit-pill');
@@ -1307,19 +1801,17 @@
       litPill.textContent = t('litPillOff');
       litPill.className = 'text-xs px-2.5 py-0.5 rounded-full font-medium bg-slate-800 text-slate-400 border border-slate-700 shrink-0';
     }
-
     const delBtn = document.getElementById('btn-unlight-city');
-    const canDelete = Boolean(city.visited || city.isCustom);
-    delBtn.classList.toggle('hidden', !canDelete);
+    delBtn.classList.toggle('hidden', !Boolean(city.visited || city.isCustom));
     delBtn.textContent = city.isCustom ? t('deleteCustomBtn') : t('unlightPresetBtn');
+    document.getElementById('btn-city-boarding').classList.toggle('hidden', !city.visited);
   }
 
   async function openCityModalByKey(cityKey) {
     const [countryId] = cityKey.split('::');
     const country = state.countryById.get(countryId);
     if (!country) return;
-    const cities = getCountryCities(country);
-    const city = cities.find((c) => c.cityKey === cityKey);
+    const city = getCountryCities(country).find((c) => c.cityKey === cityKey);
     if (!city) return;
 
     state.editingCity = city;
@@ -1335,7 +1827,6 @@
         : `${country.nameEn}${city.name && city.en ? ` · ${city.name}` : ''}`;
 
     updateCityModalDynamicLabels(city);
-
     document.getElementById('cm-date').value = (mem && mem.travelDate) || new Date().toISOString().slice(0, 7);
     document.getElementById('cm-note').value = (mem && mem.moodNote) || '';
 
@@ -1349,10 +1840,8 @@
       const audioRec = await store.getBlob(song.audioId);
       if (audioRec && audioRec.dataUrl) {
         state.draftUploadAudio = {
-          id: song.audioId,
-          fileName: song.fileName || t('localAudioFallback'),
-          dataUrl: audioRec.dataUrl,
-          isNew: false,
+          id: song.audioId, fileName: song.fileName || t('localAudioFallback'),
+          dataUrl: audioRec.dataUrl, isNew: false,
         };
       }
     }
@@ -1362,11 +1851,8 @@
         const blobRec = await store.getBlob(p.id);
         if (blobRec) {
           state.draftPhotos.push({
-            id: p.id,
-            caption: p.caption || '',
-            thumbUrl: blobRec.thumbUrl || blobRec.dataUrl,
-            dataUrl: blobRec.dataUrl,
-            isNew: false,
+            id: p.id, caption: p.caption || '',
+            thumbUrl: blobRec.thumbUrl || blobRec.dataUrl, dataUrl: blobRec.dataUrl, isNew: false,
           });
         }
       }
@@ -1378,10 +1864,7 @@
     updateUploadAudioUI();
 
     document.getElementById('city-modal').classList.remove('hidden');
-
-    if (city.visited && song) {
-      playCitySong(country, city, song);
-    }
+    if (city.visited && song) playCitySong(country, city, song);
   }
 
   window.closeCityModal = function () {
@@ -1393,32 +1876,22 @@
     const emptyEl = document.getElementById('cm-photo-empty');
     const gridEl = document.getElementById('cm-photo-grid');
     if (!state.draftPhotos.length) {
-      emptyEl.classList.remove('hidden');
-      gridEl.classList.add('hidden');
-      gridEl.innerHTML = '';
-      return;
+      emptyEl.classList.remove('hidden'); gridEl.classList.add('hidden'); gridEl.innerHTML = ''; return;
     }
-    emptyEl.classList.add('hidden');
-    gridEl.classList.remove('hidden');
-    gridEl.innerHTML = state.draftPhotos
-      .map(
-        (p, idx) => `
-        <div class="group relative rounded-xl overflow-hidden bg-slate-900 border border-slate-700/70 aspect-[4/3]">
-          <img src="${p.thumbUrl}" alt="travel photo" onclick="openLightbox(${idx})" class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition duration-300" />
-          <button onclick="removeDraftPhoto(${idx})" title="${escHtml(t('photoDeleteTitle'))}" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/70 hover:bg-rose-500 text-white text-xs flex items-center justify-center opacity-85 sm:opacity-0 group-hover:opacity-100 transition">✕</button>
-          <div onclick="openLightbox(${idx})" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-2.5 py-2 cursor-pointer">
-            <div class="text-xs text-slate-100 truncate">${p.caption ? escHtml(p.caption) : escHtml(t('photoClickCaption'))}</div>
-          </div>
-        </div>`
-      )
-      .join('');
+    emptyEl.classList.add('hidden'); gridEl.classList.remove('hidden');
+    gridEl.innerHTML = state.draftPhotos.map((p, idx) => `
+      <div class="group relative rounded-xl overflow-hidden bg-slate-900 border border-slate-700/70 aspect-[4/3]">
+        <img src="${p.thumbUrl}" alt="" onclick="openLightbox(${idx})" class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition duration-300" />
+        <button onclick="removeDraftPhoto(${idx})" title="${escHtml(t('photoDeleteTitle'))}" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/70 hover:bg-rose-500 text-white text-xs flex items-center justify-center opacity-85 sm:opacity-0 group-hover:opacity-100 transition">✕</button>
+        <div onclick="openLightbox(${idx})" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-2.5 py-2 cursor-pointer">
+          <div class="text-xs text-slate-100 truncate">${p.caption ? escHtml(p.caption) : escHtml(t('photoClickCaption'))}</div>
+        </div>
+      </div>`).join('');
   }
 
   window.removeDraftPhoto = function (idx) {
     const removed = state.draftPhotos.splice(idx, 1)[0];
-    if (removed && !removed.isNew) {
-      state.draftRemovedBlobIds.push(removed.id);
-    }
+    if (removed && !removed.isNew) state.draftRemovedBlobIds.push(removed.id);
     renderDraftPhotos();
   };
 
@@ -1429,92 +1902,52 @@
     for (const file of files) {
       try {
         const { dataUrl, thumbUrl } = await window.compressImage(file);
-        state.draftPhotos.push({
-          id: uid('photo'),
-          caption: '',
-          thumbUrl,
-          dataUrl,
-          isNew: true,
-        });
-      } catch (err) {
-        showToast(t('toastPhotoFail', file.name));
-      }
+        state.draftPhotos.push({ id: uid('photo'), caption: '', thumbUrl, dataUrl, isNew: true });
+      } catch (_) { showToast(t('toastPhotoFail', file.name)); }
     }
     renderDraftPhotos();
   }
 
-  // Clean mood soundtrack cards — NO prescriptive subtitle line!
   function renderMoodPresets() {
-    const container = document.getElementById('song-panel-preset');
-    container.innerHTML = window.MOOD_PRESETS.map((p) => {
+    document.getElementById('song-panel-preset').innerHTML = window.MOOD_PRESETS.map((p) => {
       const selected = state.draftPresetId === p.id;
-      const isPlayingThis =
-        player.isPlaying &&
-        player.currentTrack &&
-        player.currentTrack.type === 'preset' &&
-        player.currentTrack.presetId === p.id;
+      const isPlayingThis = player.isPlaying && player.currentTrack && player.currentTrack.type === 'preset' && player.currentTrack.presetId === p.id;
       return `
         <div onclick="selectMoodPreset('${p.id}')" class="cursor-pointer rounded-xl px-3 py-2.5 border transition flex items-center justify-between gap-2.5 ${
-          selected
-            ? 'bg-amber-400/15 border-amber-400/70 shadow-lg shadow-amber-500/10'
-            : 'bg-slate-900/60 border-slate-700/70 hover:border-slate-500'
+          selected ? 'bg-amber-400/15 border-amber-400/70 shadow-lg shadow-amber-500/10' : 'bg-slate-900/60 border-slate-700/70 hover:border-slate-500'
         }">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0" style="background:${p.color}24;border:1px solid ${p.color}55">${p.emoji}</span>
             <div class="text-sm font-semibold ${selected ? 'text-amber-200' : 'text-slate-100'} truncate">${escHtml(presetLabel(p))}</div>
           </div>
           <button onclick="event.stopPropagation(); previewPreset('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0 transition ${
-            isPlayingThis
-              ? 'bg-amber-400 text-slate-950'
-              : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/70'
-          }">
-            ${isPlayingThis ? '⏸' : '▶'}
-          </button>
+            isPlayingThis ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/70'
+          }">${isPlayingThis ? '⏸' : '▶'}</button>
         </div>`;
     }).join('');
   }
 
   window.switchSongTab = function (tab) {
     state.draftSongTab = tab;
-    const presetBtn = document.getElementById('song-tab-preset');
-    const uploadBtn = document.getElementById('song-tab-upload');
-    presetBtn.className =
-      tab === 'preset'
-        ? 'px-3 py-1.5 rounded-lg font-semibold bg-amber-400 text-slate-950 transition'
-        : 'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-slate-200 transition';
-    uploadBtn.className =
-      tab === 'upload'
-        ? 'px-3 py-1.5 rounded-lg font-semibold bg-amber-400 text-slate-950 transition'
-        : 'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-slate-200 transition';
-
+    document.getElementById('song-tab-preset').className = tab === 'preset' ? 'px-3 py-1.5 rounded-lg font-semibold bg-amber-400 text-slate-950 transition' : 'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-slate-200 transition';
+    document.getElementById('song-tab-upload').className = tab === 'upload' ? 'px-3 py-1.5 rounded-lg font-semibold bg-amber-400 text-slate-950 transition' : 'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-slate-200 transition';
     document.getElementById('song-panel-preset').classList.toggle('hidden', tab !== 'preset');
     document.getElementById('song-panel-upload').classList.toggle('hidden', tab !== 'upload');
   };
 
-  window.selectMoodPreset = function (presetId) {
-    state.draftPresetId = presetId;
-    renderMoodPresets();
-  };
+  window.selectMoodPreset = function (id) { state.draftPresetId = id; renderMoodPresets(); };
 
   window.previewPreset = function (presetId) {
     state.draftPresetId = presetId;
-    const isSame =
-      player.isPlaying &&
-      player.currentTrack &&
-      player.currentTrack.type === 'preset' &&
-      player.currentTrack.presetId === presetId;
-    if (isSame) {
-      player.pause();
-    } else {
+    const isSame = player.isPlaying && player.currentTrack && player.currentTrack.type === 'preset' && player.currentTrack.presetId === presetId;
+    if (isSame) { player.pause(); }
+    else {
       const preset = window.MOOD_PRESETS.find((p) => p.id === presetId);
-      const customTitle = document.getElementById('cm-song-title').value.trim();
-      const customArtist = document.getElementById('cm-song-artist').value.trim();
       player.play({
-        type: 'preset',
-        presetId,
+        type: 'preset', presetId,
         cityKey: state.editingCity ? state.editingCity.cityKey : '',
-        title: customTitle || presetLabel(preset),
-        artist: customArtist || t('ambientFallback'),
+        title: document.getElementById('cm-song-title').value.trim() || presetLabel(preset),
+        artist: document.getElementById('cm-song-artist').value.trim() || t('ambientFallback'),
         cityName: state.editingCity ? cityLabel(state.editingCity) : '',
         emoji: preset.emoji,
       });
@@ -1524,26 +1957,18 @@
 
   function updateUploadAudioUI() {
     const nameEl = document.getElementById('cm-upload-audio-name');
-    const previewBtn = document.getElementById('btn-preview-upload-audio');
-    if (state.draftUploadAudio) {
-      nameEl.textContent = t('audioUploadLoaded', state.draftUploadAudio.fileName);
-      previewBtn.classList.remove('hidden');
-    } else {
-      nameEl.textContent = t('audioUploadEmpty');
-      previewBtn.classList.add('hidden');
-    }
+    const btn = document.getElementById('btn-preview-upload-audio');
+    if (state.draftUploadAudio) { nameEl.textContent = t('audioUploadLoaded', state.draftUploadAudio.fileName); btn.classList.remove('hidden'); }
+    else { nameEl.textContent = t('audioUploadEmpty'); btn.classList.add('hidden'); }
   }
 
   window.previewUploadedSong = function () {
     if (!state.draftUploadAudio) return;
-    const customTitle = document.getElementById('cm-song-title').value.trim();
-    const customArtist = document.getElementById('cm-song-artist').value.trim();
     player.play({
-      type: 'upload',
-      cityKey: state.editingCity ? state.editingCity.cityKey : '',
+      type: 'upload', cityKey: state.editingCity ? state.editingCity.cityKey : '',
       audioBlob: state.draftUploadAudio.dataUrl,
-      title: customTitle || state.draftUploadAudio.fileName.replace(/\.[^.]+$/, ''),
-      artist: customArtist || t('localAudioFallback'),
+      title: document.getElementById('cm-song-title').value.trim() || state.draftUploadAudio.fileName.replace(/\.[^.]+$/, ''),
+      artist: document.getElementById('cm-song-artist').value.trim() || t('localAudioFallback'),
       cityName: state.editingCity ? cityLabel(state.editingCity) : '',
       emoji: '💿',
     });
@@ -1551,32 +1976,23 @@
 
   async function playCitySong(country, city, song) {
     if (!song) return;
-    const cLabel = countryLabel(country);
-    const ctLabel = cityLabel(city);
+    const cLabel = countryLabel(country), ctLabel = cityLabel(city);
     if (song.type === 'upload' && song.audioId) {
       const rec = await store.getBlob(song.audioId);
       if (rec && rec.dataUrl) {
         player.play({
-          type: 'upload',
-          cityKey: city.cityKey,
-          audioBlob: rec.dataUrl,
+          type: 'upload', cityKey: city.cityKey, audioBlob: rec.dataUrl,
           title: song.title || (song.fileName || t('localAudioFallback')).replace(/\.[^.]+$/, ''),
-          artist: song.artist || `${cLabel} · ${ctLabel}`,
-          cityName: ctLabel,
-          emoji: '💿',
+          artist: song.artist || `${cLabel} · ${ctLabel}`, cityName: ctLabel, emoji: '💿',
         });
         return;
       }
     }
     const preset = window.MOOD_PRESETS.find((p) => p.id === song.presetId) || window.MOOD_PRESETS[0];
     player.play({
-      type: 'preset',
-      presetId: preset.id,
-      cityKey: city.cityKey,
+      type: 'preset', presetId: preset.id, cityKey: city.cityKey,
       title: song.title || presetLabel(preset),
-      artist: song.artist || `${cLabel} · ${ctLabel}`,
-      cityName: ctLabel,
-      emoji: preset.emoji,
+      artist: song.artist || `${cLabel} · ${ctLabel}`, cityName: ctLabel, emoji: preset.emoji,
     });
   }
 
@@ -1591,9 +2007,7 @@
         p.isNew = false;
       }
     }
-    for (const oldId of state.draftRemovedBlobIds) {
-      await store.deleteBlob(oldId);
-    }
+    for (const oldId of state.draftRemovedBlobIds) await store.deleteBlob(oldId);
 
     const songTitle = document.getElementById('cm-song-title').value.trim();
     const songArtist = document.getElementById('cm-song-artist').value.trim();
@@ -1601,38 +2015,19 @@
     if (state.draftSongTab === 'upload' && state.draftUploadAudio) {
       if (state.draftUploadAudio.isNew) {
         await store.saveBlob(state.draftUploadAudio.id, {
-          kind: 'audio',
-          fileName: state.draftUploadAudio.fileName,
-          dataUrl: state.draftUploadAudio.dataUrl,
+          kind: 'audio', fileName: state.draftUploadAudio.fileName, dataUrl: state.draftUploadAudio.dataUrl,
         });
         state.draftUploadAudio.isNew = false;
       }
-      songObj = {
-        type: 'upload',
-        audioId: state.draftUploadAudio.id,
-        fileName: state.draftUploadAudio.fileName,
-        title: songTitle,
-        artist: songArtist,
-      };
+      songObj = { type: 'upload', audioId: state.draftUploadAudio.id, fileName: state.draftUploadAudio.fileName, title: songTitle, artist: songArtist };
     } else {
-      songObj = {
-        type: 'preset',
-        presetId: state.draftPresetId,
-        title: songTitle,
-        artist: songArtist,
-      };
+      songObj = { type: 'preset', presetId: state.draftPresetId, title: songTitle, artist: songArtist };
     }
 
     const memory = {
-      cityKey: city.cityKey,
-      countryId: city.countryId,
-      cityId: city.cityId,
-      cityName: city.name,
-      cityNameEn: city.en || '',
-      lng: city.lng,
-      lat: city.lat,
-      isCustom: Boolean(city.isCustom),
-      visited: true,
+      cityKey: city.cityKey, countryId: city.countryId, cityId: city.cityId,
+      cityName: city.name, cityNameEn: city.en || '', lng: city.lng, lat: city.lat,
+      isCustom: Boolean(city.isCustom), isDemo: false, visited: true,
       travelDate: document.getElementById('cm-date').value || '',
       moodNote: document.getElementById('cm-note').value.trim(),
       song: songObj,
@@ -1642,37 +2037,34 @@
 
     await store.saveMemory(memory);
     state.memories.set(city.cityKey, memory);
+    if (state.draftPhotos.length) state.coverThumbCache.set(city.cityKey, state.draftPhotos[0].thumbUrl || state.draftPhotos[0].dataUrl);
+    else state.coverThumbCache.delete(city.cityKey);
 
     closeCityModal();
-    updateGlobalStats();
-    if (state.view === 'country' && state.activeCountry && state.activeCountry.id === country.id) {
-      renderCountryView();
-    }
+    refreshTravelStats();
+    if (state.view === 'country' && state.activeCountry && state.activeCountry.id === country.id) renderCountryView();
 
     playCitySong(country, city, songObj);
 
     const litCount = getCountryMemories(country.id).length;
     const lvl = getBrightnessLevel(litCount);
-    const ctLabel = cityLabel(city);
-    const cLabel = countryLabel(country);
+    spawnStardustBurst(window.innerWidth / 2, window.innerHeight / 2, lvl >= 3);
+    const ctLabel = cityLabel(city), cLabel = countryLabel(country);
     if (lvl === 1) showToast(t('toastLitLv1', ctLabel, cLabel), 3800);
     else if (lvl === 2) showToast(t('toastLitLv2', ctLabel, cLabel), 3800);
     else showToast(t('toastLitLv3', ctLabel, cLabel, litCount), 4200);
   };
 
-  // BUG FIX: Completely sync removal of custom cities from BOTH map & sidebar & IndexedDB!
   window.unlightCurrentCity = async function () {
     const city = state.editingCity;
     if (!city) return;
     const label = cityLabel(city);
-    const confirmMsg = city.isCustom ? t('confirmDeleteCustom', label) : t('confirmUnlightPreset', label);
-    if (!window.confirm(confirmMsg)) return;
+    if (!window.confirm(city.isCustom ? t('confirmDeleteCustom', label) : t('confirmUnlightPreset', label))) return;
 
-    // 1. Delete travel memory & media blobs if present
     await store.deleteMemory(city.cityKey);
     state.memories.delete(city.cityKey);
+    state.coverThumbCache.delete(city.cityKey);
 
-    // 2. If it's a custom user-added city, ALSO delete its pin from customCities store & in-memory map!
     if (city.isCustom) {
       await store.deleteCustomCity(city.cityKey);
       const list = state.customCitiesByCountry.get(city.countryId) || [];
@@ -1681,28 +2073,18 @@
       else state.customCitiesByCountry.delete(city.countryId);
     }
 
-    // 3. Stop audio if it belongs to the deleted city
-    if (player.currentTrack && player.currentTrack.cityKey === city.cityKey) {
-      player.stop();
-    }
+    if (player.currentTrack && player.currentTrack.cityKey === city.cityKey) player.stop();
 
-    // 4. Close modal and synchronously refresh all views (map pins, sidebar, header level, stats, globe)
     closeCityModal();
-    updateGlobalStats();
-    if (state.view === 'country' && state.activeCountry) {
-      renderCountryView();
-    } else {
-      renderGlobe(performance.now());
-    }
-    if (!document.getElementById('memories-drawer').classList.contains('hidden')) {
-      openMemoriesDrawer();
-    }
-
+    refreshTravelStats();
+    if (state.view === 'country' && state.activeCountry) renderCountryView();
+    else renderGlobe(performance.now());
+    if (!document.getElementById('memories-drawer').classList.contains('hidden')) openMemoriesDrawer();
     showToast(city.isCustom ? t('toastDeletedCustom', label) : t('toastUnlitPreset', label));
   };
 
   // ---------------------------------------------------------------------------
-  // 10. FULLSCREEN PHOTO LIGHTBOX
+  // 15. LIGHTBOX, FOOTPRINTS DRAWER & BACKUP
   // ---------------------------------------------------------------------------
   window.openLightbox = function (idx) {
     if (!state.draftPhotos.length) return;
@@ -1710,85 +2092,65 @@
     updateLightboxUI();
     document.getElementById('lightbox-modal').classList.remove('hidden');
   };
-
   function updateLightboxUI() {
     const p = state.draftPhotos[state.lightboxIdx];
     if (!p) return;
     document.getElementById('lb-img').src = p.dataUrl;
     document.getElementById('lb-caption').value = p.caption || '';
-    document.getElementById('lb-counter').textContent =
-      `${state.lightboxIdx + 1} / ${state.draftPhotos.length}`;
+    document.getElementById('lb-counter').textContent = `${state.lightboxIdx + 1} / ${state.draftPhotos.length}`;
   }
-
-  window.stepLightbox = function (delta) {
+  window.stepLightbox = function (d) {
     if (!state.draftPhotos.length) return;
-    state.lightboxIdx = (state.lightboxIdx + delta + state.draftPhotos.length) % state.draftPhotos.length;
+    state.lightboxIdx = (state.lightboxIdx + d + state.draftPhotos.length) % state.draftPhotos.length;
     updateLightboxUI();
   };
+  window.closeLightbox = function () { document.getElementById('lightbox-modal').classList.add('hidden'); renderDraftPhotos(); };
 
-  window.closeLightbox = function () {
-    document.getElementById('lightbox-modal').classList.add('hidden');
-    renderDraftPhotos();
-  };
-
-  // ---------------------------------------------------------------------------
-  // 11. ALL FOOTPRINTS DRAWER & BACKUP / RESTORE
-  // ---------------------------------------------------------------------------
   window.openMemoriesDrawer = function () {
-    const allLit = [...state.memories.values()]
-      .filter((m) => m.visited)
-      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    const s = state.stats;
+    document.getElementById('drawer-summary').textContent = t('drawerSummary', s.litCountriesCount, s.litCitiesCount, s.totalKm);
 
-    const countriesSet = new Set(allLit.map((m) => m.countryId));
-    document.getElementById('drawer-summary').textContent =
-      t('drawerSummary', countriesSet.size, allLit.length);
+    // Mini Cosmic Achievement Stats Banner inside Drawer
+    document.getElementById('drawer-stats-banner').innerHTML = s.litCitiesCount ? `
+      <div class="rounded-xl bg-gradient-to-r from-amber-400/15 to-sky-400/10 border border-amber-400/35 p-3 flex items-center justify-between gap-2 text-xs">
+        <div>
+          <div class="font-bold text-amber-200">${s.rank.icon} ${escHtml(s.rank.title)}</div>
+          <div class="text-slate-300 mt-0.5">${s.continentsCount}/7 ${state.lang === 'en' ? 'Continents' : '大洲'} · ≈ ${s.earthLoops.toFixed(2)}${state.lang === 'en' ? '× Earth' : ' 圈地球'}</div>
+        </div>
+        <button onclick="closeMemoriesDrawer(); openShareStudio('orbit');" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold shrink-0">✨ ${escHtml(t('shareStudioBtn'))}</button>
+      </div>` : '';
 
+    const allLit = [...state.memories.values()].filter((m) => m.visited).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     const listEl = document.getElementById('drawer-list');
-    if (!allLit.length) {
-      listEl.innerHTML = `
-        <div class="py-16 text-center space-y-2 text-xs text-slate-400">
-          <div class="text-3xl">🌍</div>
-          <div>${escHtml(t('drawerEmpty1'))}</div>
-          <div>${escHtml(t('drawerEmpty2'))}</div>
-        </div>`;
-    } else {
-      listEl.innerHTML = allLit
-        .map((m) => {
+    listEl.innerHTML = !allLit.length
+      ? `<div class="py-16 text-center space-y-2 text-xs text-slate-400"><div class="text-3xl">🌍</div><div>${escHtml(t('drawerEmpty1'))}</div><div>${escHtml(t('drawerEmpty2'))}</div></div>`
+      : allLit.map((m) => {
           const c = state.countryById.get(m.countryId);
-          const cName = c ? countryLabel(c) : m.countryId;
-          const cnt = getCountryMemories(m.countryId).length;
-          const lvl = getBrightnessLevel(cnt);
+          const lvl = getBrightnessLevel(getCountryMemories(m.countryId).length);
           const st = LEVEL_STYLES[lvl];
-          const displayCity = state.lang === 'en' ? (m.cityNameEn || m.cityName) : m.cityName;
+          const thumb = state.coverThumbCache.get(m.cityKey);
           return `
-            <button data-cid="${escHtml(m.countryId)}" data-citykey="${escHtml(m.cityKey)}" class="drawer-mem-btn w-full text-left rounded-xl p-3.5 bg-slate-900/70 hover:bg-amber-400/12 border border-slate-700/70 hover:border-amber-400/50 transition space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="text-sm font-bold text-amber-100 truncate">${escHtml(displayCity)} <span class="text-xs font-normal text-slate-400">· ${escHtml(cName)}</span></div>
-                <span class="text-[11px] px-2 py-0.5 rounded-full shrink-0 ${st.badgeCls}">${escHtml(I18N[state.lang].lvlLabel[lvl])}</span>
-              </div>
-              ${m.moodNote ? `<div class="text-xs text-slate-300 line-clamp-2">“${escHtml(m.moodNote)}”</div>` : ''}
-              <div class="flex items-center justify-between text-xs text-slate-400 pt-0.5">
-                <span>${escHtml(t('drawerPhotosSong', (m.photos || []).length, formatSongLabel(m.song)))}</span>
-                <span>${escHtml(m.travelDate || '')}</span>
+            <button data-cid="${escHtml(m.countryId)}" data-citykey="${escHtml(m.cityKey)}" class="drawer-mem-btn w-full text-left rounded-xl p-3 bg-slate-900/70 hover:bg-amber-400/12 border border-slate-700/70 hover:border-amber-400/50 transition flex items-center gap-3">
+              ${thumb ? `<img src="${thumb}" class="w-16 h-14 rounded-lg object-cover shrink-0 border border-amber-300/30" />` : ''}
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-sm font-bold text-amber-100 truncate">${escHtml(cityLabel(m))} <span class="text-xs font-normal text-slate-400">· ${escHtml(c ? countryLabel(c) : '')}</span></div>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full shrink-0 ${st.badgeCls}">${escHtml(I18N[state.lang].lvlLabel[lvl])}</span>
+                </div>
+                ${m.moodNote ? `<div class="text-xs text-slate-300 truncate">“${escHtml(m.moodNote)}”</div>` : ''}
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span class="truncate">${escHtml(t('drawerPhotosSong', (m.photos || []).length, formatSongLabel(m.song)))}</span>
+                  <span class="shrink-0 ml-2">${escHtml(m.travelDate || '')}</span>
+                </div>
               </div>
             </button>`;
-        })
-        .join('');
-    }
-
+        }).join('');
     document.getElementById('memories-drawer').classList.remove('hidden');
   };
 
-  window.closeMemoriesDrawer = function () {
-    document.getElementById('memories-drawer').classList.add('hidden');
-  };
-
-  window.openBackupModal = function () {
-    document.getElementById('backup-modal').classList.remove('hidden');
-  };
-  window.closeBackupModal = function () {
-    document.getElementById('backup-modal').classList.add('hidden');
-  };
+  window.closeMemoriesDrawer = function () { document.getElementById('memories-drawer').classList.add('hidden'); };
+  window.openBackupModal = function () { document.getElementById('backup-modal').classList.remove('hidden'); };
+  window.closeBackupModal = function () { document.getElementById('backup-modal').classList.add('hidden'); };
 
   window.exportTravelBackup = async function () {
     try {
@@ -1802,25 +2164,16 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast(t('toastExportDone'));
-    } catch (err) {
-      showToast(t('toastExportFail', err.message));
-    }
+    } catch (err) { showToast(t('toastExportFail', err.message)); }
   };
 
-  // ---------------------------------------------------------------------------
-  // 12. FLOATING MINI VINYL PLAYER
-  // ---------------------------------------------------------------------------
   function initPlayerUI() {
     player.onChange(({ isPlaying, track }) => {
       const mp = document.getElementById('mini-player');
-      if (!track) {
-        mp.classList.add('hidden');
-        return;
-      }
+      if (!track) { mp.classList.add('hidden'); return; }
       mp.classList.remove('hidden');
       document.getElementById('mp-title').textContent = track.title || t('ambientFallback');
-      document.getElementById('mp-sub').textContent =
-        track.cityName ? `${track.cityName} · ${track.artist || ''}` : (track.artist || '');
+      document.getElementById('mp-sub').textContent = track.cityName ? `${track.cityName} · ${track.artist || ''}` : (track.artist || '');
       document.getElementById('mp-toggle').textContent = isPlaying ? '⏸' : '▶';
       const vinyl = document.getElementById('mp-vinyl');
       vinyl.textContent = track.emoji || '🎵';
@@ -1833,51 +2186,28 @@
   window.stopGlobalPlayer = function () { player.stop(); };
 
   // ---------------------------------------------------------------------------
-  // 13. EVENT WIRING & BOOTSTRAP
+  // 16. EVENT WIRING & BOOTSTRAP
   // ---------------------------------------------------------------------------
   function bindGlobalInputs() {
-    document.getElementById('photo-upload-input').addEventListener('change', (e) => {
-      handlePhotoFiles(e.target.files);
-      e.target.value = '';
-    });
-
+    document.getElementById('photo-upload-input').addEventListener('change', (e) => { handlePhotoFiles(e.target.files); e.target.value = ''; });
     const dz = document.getElementById('photo-dropzone');
-    dz.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dz.classList.add('border-amber-400');
-    });
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-amber-400'); });
     dz.addEventListener('dragleave', () => dz.classList.remove('border-amber-400'));
-    dz.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dz.classList.remove('border-amber-400');
-      handlePhotoFiles(e.dataTransfer.files);
-    });
+    dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('border-amber-400'); handlePhotoFiles(e.dataTransfer.files); });
 
     document.getElementById('audio-upload-input').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       e.target.value = '';
       if (!file) return;
-      if (file.size > 16 * 1024 * 1024) {
-        showToast(t('toastAudioTooBig'));
-        return;
-      }
+      if (file.size > 16 * 1024 * 1024) { showToast(t('toastAudioTooBig')); return; }
       try {
         const dataUrl = await window.readFileAsDataUrl(file);
-        state.draftUploadAudio = {
-          id: uid('audio'),
-          fileName: file.name,
-          dataUrl,
-          isNew: true,
-        };
-        const titleInput = document.getElementById('cm-song-title');
-        if (!titleInput.value.trim()) {
-          titleInput.value = file.name.replace(/\.[^.]+$/, '');
-        }
+        state.draftUploadAudio = { id: uid('audio'), fileName: file.name, dataUrl, isNew: true };
+        const ti = document.getElementById('cm-song-title');
+        if (!ti.value.trim()) ti.value = file.name.replace(/\.[^.]+$/, '');
         updateUploadAudioUI();
         showToast(t('toastAudioLoaded', file.name));
-      } catch (err) {
-        showToast(err.message);
-      }
+      } catch (err) { showToast(err.message); }
     });
 
     document.getElementById('lb-caption').addEventListener('input', (e) => {
@@ -1891,10 +2221,7 @@
       const country = state.countryById.get(btn.dataset.cid);
       const cityKey = btn.dataset.citykey;
       closeMemoriesDrawer();
-      if (country) {
-        enterCountryView(country);
-        setTimeout(() => openCityModalByKey(cityKey), 120);
-      }
+      if (country) { enterCountryView(country); setTimeout(() => openCityModalByKey(cityKey), 120); }
     });
 
     document.getElementById('backup-import-input').addEventListener('change', async (e) => {
@@ -1902,20 +2229,15 @@
       e.target.value = '';
       if (!file) return;
       try {
-        const text = await file.text();
-        const bundle = JSON.parse(text);
+        const bundle = JSON.parse(await file.text());
         await store.importAll(bundle);
         await reloadStoreCache();
         closeBackupModal();
         showToast(t('toastImportDone'));
-      } catch (err) {
-        showToast(t('toastImportFail', err.message));
-      }
+      } catch (err) { showToast(t('toastImportFail', err.message)); }
     });
 
-    document.getElementById('cc-name-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') confirmAddCustomCity();
-    });
+    document.getElementById('cc-name-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmAddCustomCity(); });
 
     document.addEventListener('keydown', (e) => {
       if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
@@ -1925,52 +2247,44 @@
         return;
       }
       if (e.key === 'Escape') {
-        if (!document.getElementById('custom-city-modal').classList.contains('hidden')) {
-          closeCustomCityModal();
-        } else if (!document.getElementById('city-modal').classList.contains('hidden')) {
-          closeCityModal();
-        } else if (!document.getElementById('memories-drawer').classList.contains('hidden')) {
-          closeMemoriesDrawer();
-        } else if (!document.getElementById('backup-modal').classList.contains('hidden')) {
-          closeBackupModal();
-        } else if (state.view === 'country') {
-          exitCountryView();
-        }
+        if (state.cinemaActive) stopCinematicCruise();
+        else if (state.zenMode) toggleZenMode(false);
+        else if (!document.getElementById('share-modal').classList.contains('hidden')) closeShareStudio();
+        else if (!document.getElementById('custom-city-modal').classList.contains('hidden')) closeCustomCityModal();
+        else if (!document.getElementById('city-modal').classList.contains('hidden')) closeCityModal();
+        else if (!document.getElementById('memories-drawer').classList.contains('hidden')) closeMemoriesDrawer();
+        else if (!document.getElementById('backup-modal').classList.contains('hidden')) closeBackupModal();
+        else if (!document.getElementById('fate-card').classList.contains('hidden')) closeFateCard();
+        else if (state.view === 'country') exitCountryView();
       }
     });
 
     window.addEventListener('resize', () => {
       resizeGlobe();
-      if (state.view === 'country' && state.activeCountry) {
-        renderCountryView();
-      }
+      resizeFx();
+      if (state.view === 'country' && state.activeCountry) renderCountryView();
     });
   }
 
   async function reloadStoreCache() {
     state.memories.clear();
     state.customCitiesByCountry.clear();
-
-    const allMems = await store.getAllMemories();
-    for (const m of allMems) state.memories.set(m.cityKey, m);
-
-    const allCustom = await store.getAllCustomCities();
-    for (const c of allCustom) {
+    for (const m of await store.getAllMemories()) state.memories.set(m.cityKey, m);
+    for (const c of await store.getAllCustomCities()) {
       const arr = state.customCitiesByCountry.get(c.countryId) || [];
       arr.push(c);
       state.customCitiesByCountry.set(c.countryId, arr);
     }
-
-    updateGlobalStats();
-    if (state.view === 'country' && state.activeCountry) {
-      renderCountryView();
-    }
+    await hydrateCoverThumbs();
+    refreshTravelStats();
+    if (state.view === 'country' && state.activeCountry) renderCountryView();
   }
 
   async function bootstrap() {
     initGeoData();
     initStars();
     resizeGlobe();
+    resizeFx();
     await store.init();
     await reloadStoreCache();
 

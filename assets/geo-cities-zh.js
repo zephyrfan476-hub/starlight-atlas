@@ -539,9 +539,258 @@
     return [];
   }
 
+  // Continent classification by ISO numeric code
+  const CONTINENT_SETS = {
+    AS: new Set(['156','158','392','410','408','496','764','704','458','360','608','116','418','104','096','626','356','524','144','064','050','586','004','398','860','417','762','795','784','634','682','512','414','400','376','275','422','760','368','364','887','792','196','N. Cyprus','268','051','031']),
+    EU: new Set(['250','380','826','276','724','620','756','040','528','056','442','372','352','578','752','246','208','300','191','705','203','703','348','616','642','100','688','070','499','008','807','Kosovo','804','112','498','440','428','233','643']),
+    NA: new Set(['840','124','484','304','192','388','044','214','332','630','780','188','591','320','084','340','222','558']),
+    SA: new Set(['076','032','152','604','170','218','068','858','600','862','328','740','238']),
+    OC: new Set(['036','554','242','598','540','090','548']),
+    AF: new Set(['818','504','788','012','434','732','710','404','834','516','072','716','894','450','231','800','646','566','288','686','384','120','024','508','454','748','426','180','178','266','226','140','148','562','466','478','854','204','768','324','624','694','430','270','729','728','232','262','706','Somaliland','108']),
+    AN: new Set(['010','260']),
+  };
+
+  const CONTINENT_NAMES = {
+    AS: { zh: '亚洲', en: 'Asia' },
+    EU: { zh: '欧洲', en: 'Europe' },
+    NA: { zh: '北美洲', en: 'North America' },
+    SA: { zh: '南美洲', en: 'South America' },
+    OC: { zh: '大洋洲', en: 'Oceania' },
+    AF: { zh: '非洲', en: 'Africa' },
+    AN: { zh: '南极洲', en: 'Antarctica' },
+  };
+
+  function getContinentCode(countryId) {
+    for (const [code, set] of Object.entries(CONTINENT_SETS)) {
+      if (set.has(countryId)) return code;
+    }
+    return 'AS';
+  }
+
+  function computeTravelStats(memoriesList, countryById, d3Ref, lang) {
+    const lit = memoriesList
+      .filter((m) => m && m.visited && Number.isFinite(m.lng) && Number.isFinite(m.lat))
+      .slice()
+      .sort((a, b) => {
+        const da = a.travelDate || '9999-99';
+        const db = b.travelDate || '9999-99';
+        if (da !== db) return da.localeCompare(db);
+        return (a.updatedAt || 0) - (b.updatedAt || 0);
+      });
+
+    const countriesSet = new Set();
+    const continentsSet = new Set();
+    let totalPhotos = 0;
+    let northernmost = null;
+    let southernmost = null;
+
+    for (const m of lit) {
+      countriesSet.add(m.countryId);
+      continentsSet.add(getContinentCode(m.countryId));
+      totalPhotos += (m.photos || []).length;
+      if (!northernmost || m.lat > northernmost.lat) northernmost = m;
+      if (!southernmost || m.lat < southernmost.lat) southernmost = m;
+    }
+
+    const flightLegs = [];
+    let totalKm = 0;
+    let longestHop = null;
+    for (let i = 1; i < lit.length; i++) {
+      const a = lit[i - 1];
+      const b = lit[i];
+      const distRad = d3Ref ? d3Ref.geoDistance([a.lng, a.lat], [b.lng, b.lat]) : 0;
+      const km = Math.round(distRad * 6371);
+      if (km >= 30) {
+        totalKm += km;
+        const leg = { from: a, to: b, km };
+        flightLegs.push(leg);
+        if (!longestHop || km > longestHop.km) longestHop = leg;
+      }
+    }
+
+    const cCount = countriesSet.size;
+    const ctCount = lit.length;
+    const contCount = continentsSet.size;
+    const earthLoops = totalKm / 40075;
+
+    let rank;
+    if (ctCount === 0) rank = { icon: '✨', zh: '星尘启程者', en: 'Stardust Dreamer' };
+    else if (ctCount <= 2) rank = { icon: '🛫', zh: '初光追寻者', en: 'First-Light Explorer' };
+    else if (ctCount <= 5 && contCount <= 1) rank = { icon: '✈️', zh: '跨城星光行者', en: 'Skyline Voyager' };
+    else if (ctCount <= 9 || contCount === 2) rank = { icon: '🌌', zh: '洲际星辰漫游家', en: 'Intercontinental Rover' };
+    else if (ctCount <= 16 || contCount === 3) rank = { icon: '🪐', zh: '半球光轨征服者', en: 'Hemisphere Navigator' };
+    else rank = { icon: '👑', zh: '银河传奇地球旅人', en: 'Galactic Earth Legend' };
+
+    return {
+      orderedCities: lit,
+      litCountriesCount: cCount,
+      litCitiesCount: ctCount,
+      totalPhotos,
+      continentsCount: contCount,
+      continentLabels: [...continentsSet].map((code) => CONTINENT_NAMES[code][lang === 'en' ? 'en' : 'zh']),
+      totalKm,
+      earthLoops,
+      flightLegs,
+      northernmost,
+      southernmost,
+      longestHop,
+      rank: { icon: rank.icon, title: lang === 'en' ? rank.en : rank.zh },
+    };
+  }
+
+  // Procedural stylized travel art generator for the optional 1-click Demo Journey
+  function makeScenicCardDataUrl(theme) {
+    const c = document.createElement('canvas');
+    c.width = 960;
+    c.height = 720;
+    const g = c.getContext('2d');
+
+    // Sky gradient
+    const sky = g.createLinearGradient(0, 0, 0, 720);
+    theme.sky.forEach(([stop, col]) => sky.addColorStop(stop, col));
+    g.fillStyle = sky;
+    g.fillRect(0, 0, 960, 720);
+
+    // Stars or atmospheric haze
+    for (let i = 0; i < 65; i++) {
+      const sx = (Math.sin(i * 78.233 + theme.seed) * 0.5 + 0.5) * 960;
+      const sy = (Math.cos(i * 45.164 + theme.seed) * 0.5 + 0.5) * 340;
+      g.fillStyle = `rgba(255,255,255,${0.25 + (i % 5) * 0.14})`;
+      g.beginPath();
+      g.arc(sx, sy, 1 + (i % 3) * 0.7, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // Sun / Moon / Aurora orb
+    if (theme.aurora) {
+      for (let k = 0; k < 3; k++) {
+        const ag = g.createLinearGradient(120 + k * 140, 80, 680, 380);
+        ag.addColorStop(0, 'rgba(52,211,153,0)');
+        ag.addColorStop(0.45, k === 1 ? 'rgba(56,189,248,0.42)' : 'rgba(52,211,153,0.48)');
+        ag.addColorStop(1, 'rgba(167,139,250,0)');
+        g.fillStyle = ag;
+        g.beginPath();
+        g.moveTo(0, 260 - k * 45);
+        g.bezierCurveTo(260, 90 + k * 25, 620, 310 - k * 30, 960, 140 + k * 20);
+        g.lineTo(960, 390);
+        g.lineTo(0, 420);
+        g.closePath();
+        g.fill();
+      }
+    } else {
+      const orb = g.createRadialGradient(theme.orbX, theme.orbY, 12, theme.orbX, theme.orbY, 175);
+      orb.addColorStop(0, theme.orbCore);
+      orb.addColorStop(0.35, theme.orbMid);
+      orb.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = orb;
+      g.beginPath();
+      g.arc(theme.orbX, theme.orbY, 175, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // Distant silhouette mountains / skyline
+    g.fillStyle = theme.farColor;
+    g.beginPath();
+    g.moveTo(0, 720);
+    g.lineTo(0, 470);
+    for (let x = 0; x <= 960; x += 60) {
+      const y = 455 - Math.abs(Math.sin(x * 0.008 + theme.seed)) * 125 - Math.cos(x * 0.02 + theme.seed) * 28;
+      g.lineTo(x, y);
+    }
+    g.lineTo(960, 720);
+    g.closePath();
+    g.fill();
+
+    // Foreground water/city glow
+    g.fillStyle = theme.nearColor;
+    g.fillRect(0, 535, 960, 185);
+
+    // Shimmering city lights / water reflections
+    for (let i = 0; i < 42; i++) {
+      const lx = (Math.sin(i * 19.3 + theme.seed) * 0.5 + 0.5) * 900 + 30;
+      const ly = 548 + (i % 7) * 21;
+      const lw = 14 + (i % 5) * 14;
+      g.fillStyle = theme.accentGlow;
+      g.fillRect(lx, ly, lw, 3);
+    }
+
+    // Subtle film watermark
+    g.fillStyle = 'rgba(255,255,255,0.88)';
+    g.font = '700 34px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    g.fillText(theme.badgeTitle, 44, 668);
+    g.fillStyle = 'rgba(255,255,255,0.62)';
+    g.font = '500 20px ui-monospace, Menlo, monospace';
+    g.fillText(theme.badgeSub, 44, 698);
+
+    const dataUrl = c.toDataURL('image/jpeg', 0.88);
+    const thumb = document.createElement('canvas');
+    thumb.width = 360;
+    thumb.height = 270;
+    thumb.getContext('2d').drawImage(c, 0, 0, 360, 270);
+    return { dataUrl, thumbUrl: thumb.toDataURL('image/jpeg', 0.78) };
+  }
+
+  function getDemoJourneySpecs() {
+    return [
+      {
+        countryId: '156', cityId: 'shanghai', name: '上海', en: 'Shanghai', lng: 121.474, lat: 31.230,
+        travelDate: '2025-05', moodNote: '外滩晚风吹过黄浦江，对岸霓虹像倒映在海面上的星河。',
+        song: { type: 'preset', presetId: 'neon-walk', title: '夜空中最亮的星', artist: '逃跑计划' },
+        caption: '陆家嘴蓝调时刻',
+        art: { seed: 1.2, sky: [[0,'#090d24'],[0.55,'#1d2654'],[1,'#582c6d']], orbX: 740, orbY: 220, orbCore: '#fef08a', orbMid: 'rgba(244,114,182,0.35)', farColor: '#111834', nearColor: '#090f24', accentGlow: 'rgba(251,191,36,0.45)', badgeTitle: 'SHANGHAI NIGHTS', badgeSub: '31.23°N · 121.47°E' },
+      },
+      {
+        countryId: '392', cityId: 'tokyo', name: '东京', en: 'Tokyo', lng: 139.692, lat: 35.689,
+        travelDate: '2025-10', moodNote: '涩谷雨夜的街头灯光和耳机里的电钢琴刚好合拍。',
+        song: { type: 'preset', presetId: 'rainy-cafe', title: 'Plastic Love', artist: '竹内玛莉亚' },
+        caption: '东京塔雨夜微光',
+        art: { seed: 2.7, sky: [[0,'#0f102b'],[0.5,'#311b52'],[1,'#c24168']], orbX: 250, orbY: 270, orbCore: '#fde68a', orbMid: 'rgba(251,113,133,0.45)', farColor: '#1a1130', nearColor: '#0f0a21', accentGlow: 'rgba(244,114,182,0.55)', badgeTitle: 'TOKYO TWILIGHT', badgeSub: '35.69°N · 139.69°E' },
+      },
+      {
+        countryId: '392', cityId: 'kyoto', name: '京都', en: 'Kyoto', lng: 135.768, lat: 35.012,
+        travelDate: '2025-10', moodNote: '鸭川傍晚的橘色天空，让人觉得时间真的慢了下来。',
+        song: { type: 'preset', presetId: 'sunset-train', title: '富士山下', artist: '陈奕迅' },
+        caption: '鸭川落日与晚霞',
+        art: { seed: 3.9, sky: [[0,'#1e1b4b'],[0.45,'#9a3412'],[1,'#fbbf24']], orbX: 480, orbY: 330, orbCore: '#fffbeb', orbMid: 'rgba(251,146,60,0.6)', farColor: '#2a1622', nearColor: '#1b1019', accentGlow: 'rgba(253,224,71,0.55)', badgeTitle: 'KYOTO SUNSET', badgeSub: '35.01°N · 135.77°E' },
+      },
+      {
+        countryId: '392', cityId: 'sapporo', name: '札幌', en: 'Sapporo', lng: 141.354, lat: 43.062,
+        travelDate: '2026-01', moodNote: '北海道初雪落下的时候，整个世界安静得只剩脚步声。',
+        song: { type: 'preset', presetId: 'starry-whisper', title: 'First Love', artist: '宇多田光' },
+        caption: '小樽运河雪夜',
+        art: { seed: 5.1, sky: [[0,'#061329'],[0.55,'#16385e'],[1,'#67b7d9']], orbX: 680, orbY: 190, orbCore: '#f0f9ff', orbMid: 'rgba(125,211,252,0.45)', farColor: '#12263f', nearColor: '#0b192d', accentGlow: 'rgba(186,230,253,0.55)', badgeTitle: 'HOKKAIDO SNOW', badgeSub: '43.06°N · 141.35°E' },
+      },
+      {
+        countryId: '250', cityId: 'paris', name: '巴黎', en: 'Paris', lng: 2.352, lat: 48.857,
+        travelDate: '2026-06', moodNote: '塞纳河畔的爵士乐与整点闪烁的铁塔，浪漫得像一场电影。',
+        song: { type: 'preset', presetId: 'old-town-jazz', title: 'La Vie En Rose', artist: 'Édith Piaf' },
+        caption: '塞纳河金色黄昏',
+        art: { seed: 6.4, sky: [[0,'#171430'],[0.5,'#4c2c57'],[1,'#d97757']], orbX: 300, orbY: 250, orbCore: '#fef3c7', orbMid: 'rgba(245,158,11,0.45)', farColor: '#1e162c', nearColor: '#120e1e', accentGlow: 'rgba(252,211,77,0.5)', badgeTitle: 'PARIS IN GOLD', badgeSub: '48.86°N · 2.35°E' },
+      },
+      {
+        countryId: '250', cityId: 'nice', name: '尼斯', en: 'Nice', lng: 7.262, lat: 43.710,
+        travelDate: '2026-06', moodNote: '蔚蓝海岸的阳光太慷慨，连海风都是柑橘味的。',
+        song: { type: 'preset', presetId: 'coastal-morning', title: 'Mojito', artist: '周杰伦' },
+        caption: '天使湾蔚蓝午后',
+        art: { seed: 7.8, sky: [[0,'#0c4a6e'],[0.55,'#0284c7'],[1,'#7dd3fc']], orbX: 730, orbY: 165, orbCore: '#fffbeb', orbMid: 'rgba(253,224,71,0.5)', farColor: '#0e3a59', nearColor: '#072a47', accentGlow: 'rgba(254,240,138,0.55)', badgeTitle: 'CÔTE D\'AZUR', badgeSub: '43.71°N · 7.26°E' },
+      },
+      {
+        countryId: '352', cityId: 'reykjavik', name: '雷克雅未克', en: 'Reykjavik', lng: -21.943, lat: 64.147,
+        travelDate: '2026-11', moodNote: '极光在头顶舞动的那一分钟，突然理解了为什么人类向往远方。',
+        song: { type: 'preset', presetId: 'mountain-breeze', title: 'Hoppípolla', artist: 'Sigur Rós' },
+        caption: '北纬 64° 翡翠极光',
+        art: { seed: 9.3, aurora: true, sky: [[0,'#030917'],[0.55,'#0a1f33'],[1,'#133a4a']], farColor: '#081523', nearColor: '#040c17', accentGlow: 'rgba(52,211,153,0.45)', badgeTitle: 'ICELAND AURORA', badgeSub: '64.15°N · 21.94°W' },
+      },
+    ];
+  }
+
   global.COUNTRY_ZH = COUNTRY_ZH;
   global.COUNTRY_CITIES = COUNTRY_CITIES;
   global.MAINLAND_FOCUS = MAINLAND_FOCUS;
   global.getCountryNameZh = getCountryNameZh;
   global.getPresetCities = getPresetCities;
+  global.getContinentCode = getContinentCode;
+  global.computeTravelStats = computeTravelStats;
+  global.makeScenicCardDataUrl = makeScenicCardDataUrl;
+  global.getDemoJourneySpecs = getDemoJourneySpecs;
 })(window);
